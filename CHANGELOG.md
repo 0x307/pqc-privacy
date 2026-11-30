@@ -7,10 +7,11 @@ adheres to the breaking-change and deprecation rules in
 [`STABILITY.md`](./STABILITY.md) rather than strict SemVer prior to `1.0.0` — see that
 document for what counts as breaking inside `0.x`.
 
-## [Unreleased]
+## [0.1.6-rc.1] - Unreleased
 
-Moves the MSRV to 1.87 for a security fix and refreshes the lockfile. No change to the API,
-the wire formats or behaviour.
+Adds `privacy::erasure`, moves the MSRV to 1.87 for a security fix, refreshes the lockfile
+and relabels `keyhop` as experimental. The only API change is the addition of `erasure`:
+nothing existing changed, and the wire formats and behaviour are as in 0.1.5.
 
 ### Added
 
