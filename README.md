@@ -45,6 +45,14 @@ is hidden — see the next section for exactly which is which, module by module.
   `homomorphic_search` is **not** homomorphic: it's a literal byte-pattern scan over ciphertext
   bytes, which cannot work against semantically-secure AES-GCM output and shouldn't be relied
   on.
+- **`erasure`**: the Reed-Solomon layer of `vault`, on its own: `split(data, k, n)` makes `n`
+  equal-length shards and `join(shards, k, n)` rebuilds the input from any `k` of them, with
+  `None` for a lost shard. It is erasure coding only: no encryption, no hashing, no
+  randomness, and no check that a present shard is unaltered. The first `k` shards are the
+  input in the clear, so encrypt first if the content is secret. The input length must be a
+  non-zero multiple of `k` and is not stored in the shards. Errors are typed
+  (`ErasureError`), never panics. Builds for `wasm32-unknown-unknown` with the rest of the
+  crate.
 - **`mesh::mixnet`**'s Sphinx-style onion packet — each layer is real: ML-KEM-768 encapsulation
   per hop, HKDF-derived per-layer keys, AES-GCM-256 layer encryption, built innermost-out. (The
   "mesh" wrapper around it is not real networking — see below.)
@@ -150,7 +158,7 @@ field it doesn't operate in):
 | **ML-DSA-65** | FIPS 204 | `serial` (Icosuple signatures), `interfaces` (capability attestation), `zk` proof-bundle signing |
 | **AES-GCM-256** | NIST SP 800-38D | `vault`, `keyhop` (experimental), `mesh::mixnet`, `messenger`, `viewer`, `enclave` (non-default) |
 | **HKDF-SHA256** | RFC 5869 | Key derivation throughout |
-| **Reed-Solomon erasure coding** | — | `vault` k-of-n sharding (default 10-of-15), via the `reed-solomon-erasure` crate |
+| **Reed-Solomon erasure coding** | — | `vault` k-of-n sharding (default 10-of-15) and `erasure` `split`/`join`, via the `reed-solomon-erasure` crate |
 | **SHA-256 / SHA3-256** | FIPS 180-4 / FIPS 202 | Commitments, Merkle trees, tuple/shard IDs |
 | **Differential privacy (Laplace, Gaussian, Rényi bound)** | Standard DP mechanism formulas | `dp` |
 
@@ -185,6 +193,7 @@ privacy/
 │   ├── genomic/             # [non-default: `genomic`] QTAID — ASCII string hashing
 │   ├── interfaces/          # UNI/UVI — capability structs + real ML-DSA-65 attestation
 │   ├── vault/               # Sanctuary Vault — real AES-GCM-256 + real Reed-Solomon
+│   ├── erasure/             # Reed-Solomon split/join on their own, no crypto
 │   ├── messenger/           # Real AES-GCM-256 message encryption, no P2P transport
 │   ├── viewer/               # Real AES-GCM-256 document encryption
 │   ├── dp/                  # Real Laplace/Gaussian/Rényi DP mechanism math
@@ -300,6 +309,26 @@ let mut vault = SanctuaryVault::with_threshold(2, 3);
 vault.store("file-1", "did:wyqcc:alice", b"secret data", &chaos_seed, 9_999_999_999).unwrap();
 let data = vault.access("file-1", "did:wyqcc:alice", &chaos_seed, 0).unwrap();
 assert_eq!(data, b"secret data");
+```
+
+### Erasure coding on its own (Rust)
+
+```rust
+use privacy::erasure::{join, split};
+
+// The input length must be a multiple of k. Three shards of 4 bytes, any 3 of 5 rebuild.
+let data = b"twelve bytes".to_vec();
+let shards = split(&data, 3, 5).unwrap();
+
+// Lose two shards (keep each shard at its own index, `None` for a lost one).
+let mut slots: Vec<Option<Vec<u8>>> = shards.into_iter().map(Some).collect();
+slots[1] = None;
+slots[4] = None;
+assert_eq!(join(&slots, 3, 5).unwrap(), data);
+
+// A fourth loss leaves fewer than k shards, so join refuses.
+slots[0] = None;
+assert!(join(&slots, 3, 5).is_err());
 ```
 
 ### JavaScript / TypeScript (WASM)
@@ -436,19 +465,22 @@ Dual-licensed under [MIT](./LICENSE-MIT) or [Apache-2.0](./LICENSE-APACHE), at y
 
 ## The 0x307 crate family
 
-`pqc-privacy` is one of six open-source crates from [0x307](https://0x307.com/crates), held to one
+`pqc-privacy` is one of nine open-source crates from [0x307](https://0x307.com/crates), held to one
 audit and stability standard.
 
-| Crate | Tier | What it does |
-|---|---|---|
-| [pqc-sig](https://crates.io/crates/pqc-sig) | Production | ML-DSA, SLH-DSA and FN-DSA signatures (FIPS 204/205/206) |
-| [pqc-kem](https://crates.io/crates/pqc-kem) | Production | ML-KEM (FIPS 203), the X25519 + ML-KEM-768 hybrid, X-Wing, and sealed boxes |
-| [aethel-core](https://crates.io/crates/aethel-core) | Production | Post-quantum anonymous identity: a separate identifier per context, context-bound ML-DSA signing |
-| [aethel-sdk](https://crates.io/crates/aethel-sdk) | Preview | The SDK over aethel-core, and the place to start |
-| [aethel-vault](https://crates.io/crates/aethel-vault) | Preview | Agent-held wallet: policy-gated x402 / EIP-3009 signing with ML-DSA-65 spend records |
-| [pqc-privacy](https://crates.io/crates/pqc-privacy) (this crate) | Lab | Research bundle, kept off every identity and payment path |
+| Crate | Tier | What it does | Builds on |
+|---|---|---|---|
+| [pqc-kem](https://crates.io/crates/pqc-kem) | Production | ML-KEM (FIPS 203), the X25519 + ML-KEM-768 hybrid, X-Wing, and sealed boxes | none in the family |
+| [pqc-sig](https://crates.io/crates/pqc-sig) | Production | ML-DSA, SLH-DSA and FN-DSA signatures (FIPS 204/205/206) | none in the family |
+| [aethel-core](https://crates.io/crates/aethel-core) | Production | Post-quantum anonymous identity: a separate identifier per context, context-bound ML-DSA signing | pqc-sig 0.5 |
+| [aethel-auth](https://crates.io/crates/aethel-auth) | Preview | Delegated authority for agent identities: login proofs, bounded delegation, step-up approval, revocation | aethel-core 0.7 |
+| [aethel-sdk](https://crates.io/crates/aethel-sdk) | Preview | The SDK over aethel-core, and the place to start | pqc-sig 0.5 (aethel-core 0.7 vendored) |
+| [erand-nats](https://crates.io/crates/erand-nats) | Preview | A post-quantum NATS client inside a WASM component | pqc-kem 0.2, pqc-sig 0.4 |
+| [witan](https://crates.io/crates/witan) | Preview | Post-quantum gossip engine with message-level authentication, as a WASM component | pqc-kem 0.2, pqc-sig 0.4 |
+| [aethel-vault](https://crates.io/crates/aethel-vault) | Lab | Agent-held wallet: policy-gated x402 / EIP-3009 signing with ML-DSA-65 spend records | aethel-core 0.7 |
+| [pqc-privacy](https://crates.io/crates/pqc-privacy) (this crate) | Lab | Research bundle, kept off every identity and payment path | pqc-kem 0.3, pqc-sig 0.5 |
 
-**Production** crates are thin, standards-bound libraries meant to be depended on today. **Preview** crates work and are published, with APIs still settling. **Lab** crates are research, never on an identity or payment path.
+**Production** crates are thin, standards-bound libraries meant to be depended on today. **Preview** crates work and are published, with APIs still settling. **Lab** crates are research and experiments: try them, but keep them off a production identity or payment path.
 
 **Runnable examples:** [0x307/examples](https://github.com/0x307/examples), one program per
 crate, pinned to the published versions.

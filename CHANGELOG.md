@@ -12,6 +12,21 @@ document for what counts as breaking inside `0.x`.
 Moves the MSRV to 1.87 for a security fix and refreshes the lockfile. No change to the API,
 the wire formats or behaviour.
 
+### Added
+
+- **`privacy::erasure`: Reed-Solomon k-of-n erasure coding on its own** (additive, no change
+  to any existing item). `split(data, k, n)` returns `n` equal-length shards and
+  `join(shards, k, n)` rebuilds the input from any `k` of them, `None` marking a lost one.
+  It is the layer `vault::SanctuaryVault` already used, without the AES-GCM around it, and
+  `SanctuaryVault` itself is unchanged. No encryption, hashing or randomness is on the path,
+  and a present-but-altered shard is not detected. The input length must be a non-zero
+  multiple of `k`, and no length is stored in the shards. Errors are the new `ErasureError`
+  (invalid `k`/`n`, empty input, length not a multiple of `k`, wrong slot count, too few
+  shards, unequal or empty shards); neither function panics on caller input. Tests cover
+  every `k`-subset and every `(k-1)`-subset of every shape up to `n = 8`, with a control that
+  adding one shard to a refused set rebuilds. `reed-solomon-erasure` builds for
+  `wasm32-unknown-unknown`.
+
 ### Changed
 
 - **MSRV raised from 1.85 to 1.87** (security exception, see `STABILITY.md` section 2).
@@ -36,6 +51,8 @@ the wire formats or behaviour.
 
 - `STABILITY.md` gains the security exception to the breaking-change rules, worded as in
   `pqc-kem`.
+- The README family table lists all nine crates, with `aethel-auth` as Preview, as in
+  `pqc-sig` and `pqc-kem`. The crate-level docs carry the same table.
 - **`keyhop` is relabelled experimental: not yet suitable for key establishment.** The README
   moves it out of "Real, standards-anchored cryptography" into its own "Experimental" group,
   and the crate docs, the module docs and the quickstart examples no longer call it key
