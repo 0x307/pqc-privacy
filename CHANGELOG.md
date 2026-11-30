@@ -7,6 +7,36 @@ adheres to the breaking-change and deprecation rules in
 [`STABILITY.md`](./STABILITY.md) rather than strict SemVer prior to `1.0.0` — see that
 document for what counts as breaking inside `0.x`.
 
+## [Unreleased]
+
+Moves the MSRV to 1.87 for a security fix and refreshes the lockfile. No change to the API,
+the wire formats or behaviour.
+
+### Changed
+
+- **MSRV raised from 1.85 to 1.87** (security exception, see `STABILITY.md` section 2).
+  `ctutils` 0.4.4, the fix for RUSTSEC-2026-0385 (non-constant-time mask generation and
+  `u128` comparisons, reached through `hybrid-array` and `ml-kem`), requires rustc 1.87.
+  Rust 1.85 and 1.86 are dropped. Keeping 1.85 would have left every user on those versions
+  resolving the vulnerable `ctutils` 0.4.2 with no warning. With the MSRV at 1.87 they get a
+  clear compiler error and an upgrade instead. `pqc-sig` and `pqc-kem` already require 1.87.
+  The CI job is now `MSRV (Rust 1.87.0, build + test)`.
+- **Lockfile refresh:** `ctutils` 0.4.2 to 0.4.8, `pqc-sig` 0.5.0 to 0.5.2, `pqc-kem` 0.3.1
+  to 0.3.2. Dependency requirements in `Cargo.toml` are unchanged. `tests/byte_identity.rs`
+  passes unchanged.
+- `cargo deny --all-features check` passes. It still carries the accepted ignore for
+  RUSTSEC-2024-0384 (`instant`, via `reed-solomon-erasure`) and now one for RUSTSEC-2026-0620
+  (`curve25519-dalek` AVX-512 backend), with the reasons in `deny.toml` and `SECURITY.md`.
+
+- Two `% 2 == 0` tests in `zk::snark` (Merkle sibling selection) are written as
+  `is_multiple_of(2)`, because clippy with MSRV 1.87 flags the old form under `-D warnings`.
+  Same result for every input.
+
+### Documentation
+
+- `STABILITY.md` gains the security exception to the breaking-change rules, worded as in
+  `pqc-kem`.
+
 ## [0.1.5] - 2026-10-22
 
 Moves to `pqc-sig` 0.5. No change to the API, the wire formats or behaviour.

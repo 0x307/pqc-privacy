@@ -41,21 +41,20 @@ jobs:
       - name: cargo test (default features)
         run: cargo test --locked --verbose
 
-  # Builds against the exact MSRV declared in Cargo.toml's `rust-version`. Determined
-  # empirically (0X3-119), not guessed: this crate depends on pqc-kem/pqc-sig, both of which
-  # already declare `rust-version = "1.85"` themselves, so 1.85 is a floor this crate can't
-  # go below regardless of its own code. Verified to build clean at 1.85.0 locally before
-  # setting the field. This job pins the toolchain to exactly that version -- not `stable` --
-  # so it goes red the moment a future change relies on anything newer than the declared MSRV.
+  # Builds against the exact MSRV declared in Cargo.toml's `rust-version`. 1.87 is the floor
+  # because `ctutils` 0.4.4 (the fix for RUSTSEC-2026-0385, reached through pqc-sig and
+  # pqc-kem) needs rustc 1.87, and pqc-sig and pqc-kem declare 1.87 themselves. This job
+  # pins the toolchain to exactly that version -- not `stable` -- so it goes red the moment
+  # a future change relies on anything newer than the declared MSRV.
   msrv-build-test:
-    name: MSRV (Rust 1.85.0, build + test)
+    name: MSRV (Rust 1.87.0, build + test)
     runs-on: ubuntu-latest
     steps:
       - name: Checkout (fresh clone, no cache)
         uses: actions/checkout@v4
 
-      - name: Install Rust 1.85.0 (exact MSRV toolchain, fresh, no cache)
-        uses: dtolnay/rust-toolchain@1.85.0
+      - name: Install Rust 1.87.0 (exact MSRV toolchain, fresh, no cache)
+        uses: dtolnay/rust-toolchain@1.87.0
 
       - name: cargo build (default features, MSRV toolchain)
         run: cargo build --locked --verbose

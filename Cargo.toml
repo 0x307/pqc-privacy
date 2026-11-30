@@ -2,7 +2,7 @@
 name        = "pqc-privacy"
 version     = "0.1.5"
 edition     = "2021"
-rust-version = "1.85"
+rust-version = "1.87"
 authors     = ["Kenneth Harper"]
 description = "Post-quantum cryptography and privacy tooling for Rust and WASM: ML-KEM-768 and ML-DSA-65 (FIPS 203/204), AES-GCM-256, Reed-Solomon sharding, onion routing, differential privacy."
 license     = "MIT OR Apache-2.0"

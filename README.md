@@ -1,6 +1,6 @@
 # pqc-privacy
 
-> **Tier:** Lab · **MSRV:** 1.85 · **License:** MIT OR Apache-2.0 · Not independently audited, see [the crate family](#the-0x307-crate-family)
+> **Tier:** Lab · **MSRV:** 1.87 · **License:** MIT OR Apache-2.0 · Not independently audited, see [the crate family](#the-0x307-crate-family)
 
 A Rust library bundling post-quantum cryptography, applied differential privacy, and a
 broad set of exploratory privacy-research primitives, compiled natively or to

@@ -250,9 +250,9 @@ dependencies = [
 
 [[package]]
 name = "ctutils"
-version = "0.4.2"
+version = "0.4.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7d5515a3834141de9eafb9717ad39eea8247b5674e6066c404e8c4b365d2a29e"
+checksum = "261af4dc7a06ea8a527a8717d8cbba3417530d6ea14e1edb3de6b67806be474f"
 dependencies = [
  "cmov",
 ]
@@ -691,9 +691,9 @@ dependencies = [
 
 [[package]]
 name = "pqc-kem"
-version = "0.3.1"
+version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "38dda50ddbfbafc07edb6829c93926b1dc151fa27f8c97a0e48b757c7a9f45ff"
+checksum = "7301c2dd4a14900ca4be380e1ee995cd88708b391d2ad1ea50256d9a852ce18a"
 dependencies = [
  "base64ct",
  "bs58",
@@ -743,17 +743,17 @@ dependencies = [
 
 [[package]]
 name = "pqc-sig"
-version = "0.5.0"
+version = "0.5.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e2e9ac94c70f9020a13eeacf14e2a755706ea09b7ef75857e6a49fca774d3731"
+checksum = "5666d960342051e9d521d044c92e6f7a427b1ae9123f320bc949b144643d46e0"
 dependencies = [
  "base64ct",
  "bs58",
+ "ctutils",
  "ml-dsa",
  "rand_core 0.6.4",
  "serde",
  "serde_json",
- "subtle",
  "thiserror",
  "zeroize",
 ]

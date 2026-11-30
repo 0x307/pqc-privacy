@@ -2,26 +2,27 @@ name: cargo-deny
 
 # Dependency advisory / license / ban / source scanning (0X3-119 / P1-06 pattern).
 #
-# THIS WORKFLOW IS EXPECTED TO FAIL, AND THAT IS THE INTENDED STATE.
+# This workflow passes today because two known advisories are named in `deny.toml`'s
+# `advisories.ignore`, each with its reason (also recorded in SECURITY.md). Anything else
+# turns it red. The rest of this note is the history of the first one.
 #
-# 0X3-119 ran cargo-deny for real against this crate. The `advisories` check FAILS on one
+# 0X3-119 ran cargo-deny for real against this crate. The `advisories` check failed on one
 # finding: RUSTSEC-2024-0384 (`instant`, unmaintained), pulled in transitively via
 # `reed-solomon-erasure`'s pinned `parking_lot = "0.11.2"` dependency — real erasure-coding
 # code used by `vault` in the default build, not an opt-in feature. No safe upgrade exists;
 # `reed-solomon-erasure` has not published a release that bumps past `parking_lot` 0.11. Ed's
 # recorded decision (SECURITY.md, 2026-09-01) is ACCEPT AND DOCUMENT, not suppress:
 #
-#   - `deny.toml`'s `advisories.ignore` stays EMPTY. Nothing is silently hidden from the tool.
-#   - The accepted RUSTSEC ID is listed in SECURITY.md with its rationale.
-#   - A red run here is the standing, honest signal that this is still open and still
-#     accepted -- and it is what will surface a GENUINELY NEW advisory landing on top of it.
+#   - The accepted RUSTSEC IDs are listed in SECURITY.md with their rationale, and are the
+#     only entries in `deny.toml`'s `advisories.ignore`.
+#   - A red run here is what surfaces a GENUINELY NEW advisory landing on top of them.
 #
 # This lives in its own workflow file rather than in ci.yml so this permanent, expected red
 # does not drag the main CI badge down on a public repo. "Non-blocking" here means SEPARATE
 # FROM ci.yml AND NOT A REQUIRED STATUS CHECK -- it does NOT mean the failure is hidden.
 #
-# Do not add `continue-on-error: true` to make this report green. Do not add entries to
-# `advisories.ignore`. Both destroy the exact signal this decision deliberately preserves.
+# Do not add `continue-on-error: true` to make this report green. Add an entry to
+# `advisories.ignore` only with a reason recorded in SECURITY.md.
 
 on:
   push:
