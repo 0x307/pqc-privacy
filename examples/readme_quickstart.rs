@@ -14,7 +14,7 @@ fn main() {
     let proof = snark::prove(statement, witness, &seed).unwrap();
     snark::verify(&proof, &statement, &seed).unwrap();
 
-    // 3. QFKH key establishment (real ML-KEM-768, FIPS 203).
+    // 3. QFKH ratchet. Experimental: not yet suitable for key establishment.
     let chaos_seed = [0x42u8; 32];
     let (dk, ek) = QfkhRatchet::initiate(&chaos_seed).unwrap();
     let (mut responder, ct) = QfkhRatchet::respond(&ek, &chaos_seed, 0).unwrap();

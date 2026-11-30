@@ -36,6 +36,11 @@ the wire formats or behaviour.
 
 - `STABILITY.md` gains the security exception to the breaking-change rules, worded as in
   `pqc-kem`.
+- **`keyhop` is relabelled experimental: not yet suitable for key establishment.** The README
+  moves it out of "Real, standards-anchored cryptography" into its own "Experimental" group,
+  and the crate docs, the module docs and the quickstart examples no longer call it key
+  establishment. Documentation and comments only: no change to `keyhop`'s code, API or
+  behaviour.
 
 ## [0.1.5] - 2026-10-22
 

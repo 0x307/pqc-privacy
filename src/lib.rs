@@ -15,7 +15,7 @@
 //! | [`chaos`]       | Real Chua/Rössler ODE integration; deterministic output, not entropy | simulated |
 //! | `enclave`       | Local page access-control table; AES-GCM-encrypted at rest | simulated, **non-default** (`enclave` feature) |
 //! | [`ledger`]      | Local map with SHA-256 tuple IDs; no real chain          | simulated |
-//! | [`keyhop`]      | ML-KEM-768 (FIPS 203) + HKDF-SHA256 + AES-GCM-256 key ratchet | real |
+//! | [`keyhop`]      | Key ratchet over ML-KEM-768 + HKDF-SHA256 + AES-GCM-256 | experimental, not yet suitable for key establishment |
 //! | `genomic`       | ASCII-character hashing and string-diff login; no real genomic/biometric processing | toy, **non-default** (`genomic` feature) |
 //! | [`interfaces`]  | Capability structs, ML-DSA-65-signed attestation         | real (signing) |
 //! | [`vault`]       | AES-GCM-256 + Reed-Solomon k-of-n erasure sharding        | real |
@@ -115,7 +115,7 @@ pub mod ledger;
 pub mod fhe;
 
 // ── QFKH ──────────────────────────────────────────────────────────────────────
-/// Quantum Fast Key Hopping protocol.
+/// Quantum Fast Key Hopping protocol. Experimental: not yet suitable for key establishment.
 pub mod keyhop;
 
 // ── Genomic (non-default) ───────────────────────────────────────────────────

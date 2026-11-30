@@ -18,7 +18,8 @@ The parts of this crate you can rely on are ordinary, standards-based cryptograp
 ML-KEM-768 key encapsulation (FIPS 203)** and **real ML-DSA-65 signatures (FIPS 204)** via the
 `pqc-kem`/`pqc-sig` sibling crates, **real AES-GCM-256** authenticated encryption, **real
 HKDF-SHA256** key derivation, and **real Reed-Solomon erasure coding** for k-of-n data
-sharding. Those are used throughout for key establishment, signing, and encrypting data.
+sharding. Those are used for signing and for encrypting data. The `keyhop` module is
+experimental and not yet suitable for key establishment (see below).
 
 The rest of the crate is a large, honestly-labeled mix: real numerical simulations dressed in
 physics vocabulary they don't literally satisfy (chaos-attractor "entropy," Bell-inequality
@@ -32,10 +33,6 @@ is hidden — see the next section for exactly which is which, module by module.
 
 **Real, standards-anchored cryptography** (the part with actual security guarantees):
 
-- **`keyhop`** (QFKH) — real ML-KEM-768 encapsulate/decapsulate (FIPS 203, via `pqc-kem`),
-  real HKDF-SHA256 ratchet, real AES-GCM-256 message encryption. Chain keys are zeroized and
-  replaced on every hop. The "≤1 ms hop interval" is a constant compared against a
-  caller-supplied timestamp — nothing in the code enforces sub-millisecond timing.
 - **`serial`** (Icosuple format) — real ML-DSA-65 signing and verification (FIPS 204, via
   `pqc-sig`); a tamper test confirms verification correctly rejects a modified frame.
   Compression is real DEFLATE (RFC 1951) via `miniz_oxide`, and **format version 1 is
@@ -77,6 +74,12 @@ is hidden — see the next section for exactly which is which, module by module.
   that implementation are gone.
 - **`interfaces`** — capability advertisement is a plain struct/`Vec`, but capability
   attestation is signed with real ML-DSA-65.
+
+**Experimental: do not use for key establishment yet:**
+
+- **`keyhop`** (QFKH) is not yet suitable for key establishment. Do not use it to establish
+  keys for anything you need to protect. It stays in the crate so existing callers keep
+  building.
 
 **Real code, but not what the name implies** (genuine computation, wearing vocabulary from a
 field it doesn't operate in):
@@ -143,9 +146,9 @@ field it doesn't operate in):
 
 | Algorithm | Standard | Used in |
 |-----------|----------|---------|
-| **ML-KEM-768** | FIPS 203 | `keyhop` (QFKH), `mesh::mixnet` Sphinx onion layers |
+| **ML-KEM-768** | FIPS 203 | `mesh::mixnet` Sphinx onion layers; `keyhop` (experimental) |
 | **ML-DSA-65** | FIPS 204 | `serial` (Icosuple signatures), `interfaces` (capability attestation), `zk` proof-bundle signing |
-| **AES-GCM-256** | NIST SP 800-38D | `vault`, `keyhop`, `mesh::mixnet`, `messenger`, `viewer`, `enclave` (non-default) |
+| **AES-GCM-256** | NIST SP 800-38D | `vault`, `keyhop` (experimental), `mesh::mixnet`, `messenger`, `viewer`, `enclave` (non-default) |
 | **HKDF-SHA256** | RFC 5869 | Key derivation throughout |
 | **Reed-Solomon erasure coding** | — | `vault` k-of-n sharding (default 10-of-15), via the `reed-solomon-erasure` crate |
 | **SHA-256 / SHA3-256** | FIPS 180-4 / FIPS 202 | Commitments, Merkle trees, tuple/shard IDs |
@@ -178,7 +181,7 @@ privacy/
 │   │   └── oracle.rs       # Combines both, "whitens" via repeated SHA-256
 │   ├── enclave/            # [non-default: `enclave`] WAVEN — local page access-control table
 │   ├── ledger/              # TupleChain — local map, no real chain
-│   ├── keyhop/              # QFKH — real ML-KEM-768 + HKDF + AES-GCM
+│   ├── keyhop/              # QFKH — experimental, not yet suitable for key establishment
 │   ├── genomic/             # [non-default: `genomic`] QTAID — ASCII string hashing
 │   ├── interfaces/          # UNI/UVI — capability structs + real ML-DSA-65 attestation
 │   ├── vault/               # Sanctuary Vault — real AES-GCM-256 + real Reed-Solomon
@@ -285,7 +288,8 @@ let witness = [1u8; 32];
 let proof = snark::prove(statement, witness, &seed).unwrap();
 snark::verify(&proof, &statement, &seed).unwrap();
 
-// 3. QFKH key establishment — real ML-KEM-768 (FIPS 203).
+// 3. QFKH ratchet. Experimental: not yet suitable for key establishment. Shown only so
+//    the API is documented; do not use it to establish keys.
 let chaos_seed = [0x42u8; 32];
 let (dk, ek) = QfkhRatchet::initiate(&chaos_seed).unwrap();
 let (mut responder, ct) = QfkhRatchet::respond(&ek, &chaos_seed, 0).unwrap();
@@ -326,7 +330,7 @@ const witnessHash = new Uint8Array(32).fill(2);
 const proofJson = zk_prove_snark(stmtHash, witnessHash, chaosSeed);
 const valid = zk_verify_snark(proofJson, stmtHash); // returns a plain bool in the WASM binding
 
-// QFKH key establishment (real ML-KEM-768)
+// QFKH ratchet (experimental: not yet suitable for key establishment)
 const { dk_bytes_hex, ek_bytes_hex } = JSON.parse(qfkh_initiate(chaosSeed));
 const { ciphertext_hex } = JSON.parse(qfkh_respond(ek_bytes_hex, chaosSeed, 0n));
 const { hop_count } = JSON.parse(qfkh_complete(dk_bytes_hex, ciphertext_hex, chaosSeed, 0n));

@@ -515,7 +515,8 @@ pub fn tuple_prune_expired(tuples_json: &str, now_ms: u64) -> Result<String, JsV
 // QFKH RATCHET
 // =============================================================================
 
-/// Initiator: generate ML-KEM-768 keypair for QFKH key establishment.
+/// Initiator: generate ML-KEM-768 keypair for the QFKH ratchet (experimental: not yet
+/// suitable for key establishment).
 ///
 /// `chaos_seed`: 32-byte Uint8Array
 ///
@@ -564,7 +565,8 @@ pub fn qfkh_respond(
     ))
 }
 
-/// Initiator: complete key establishment by decapsulating responder's ciphertext.
+/// Initiator: complete the QFKH exchange by decapsulating responder's ciphertext
+/// (experimental: not yet suitable for key establishment).
 ///
 /// `dk_bytes_hex`:     hex-encoded decapsulation key from `qfkh_initiate`
 /// `ciphertext_hex`:   hex-encoded ciphertext from `qfkh_respond`
