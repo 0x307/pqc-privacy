@@ -19,6 +19,7 @@
 //! | `genomic`       | ASCII-character hashing and string-diff login; no real genomic/biometric processing | toy, **non-default** (`genomic` feature) |
 //! | [`interfaces`]  | Capability structs, ML-DSA-65-signed attestation         | real (signing) |
 //! | [`vault`]       | AES-GCM-256 + Reed-Solomon k-of-n erasure sharding        | real |
+//! | [`erasure`]     | Reed-Solomon k-of-n `split` / `join` on its own; no crypto, hashing or randomness | real |
 //! | [`messenger`]   | AES-GCM-256 message encryption; no P2P transport          | real (crypto) |
 //! | [`viewer`]      | AES-GCM-256 document encryption                           | real |
 //! | [`dp`]          | Laplace/Gaussian noise, Rényi bound; simple budget composition | real |
@@ -131,6 +132,8 @@ pub mod interfaces;
 // ── Sanctuary Vault ───────────────────────────────────────────────────────────
 /// Sanctuary Vault ransomware-proof storage system.
 pub mod vault;
+// Documented by the module's own `//!` block, so its links resolve inside the module.
+pub mod erasure;
 
 // ── Sovereign Messenger ───────────────────────────────────────────────────────
 /// Sovereign Messenger with P2P direct mode.
