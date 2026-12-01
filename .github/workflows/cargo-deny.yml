@@ -2,7 +2,7 @@ name: cargo-deny
 
 # Dependency advisory / license / ban / source scanning (0X3-119 / P1-06 pattern).
 #
-# This workflow passes today because two known advisories are named in `deny.toml`'s
+# This workflow passes today because one known advisory is named in `deny.toml`'s
 # `advisories.ignore`, each with its reason (also recorded in SECURITY.md). Anything else
 # turns it red. The rest of this note is the history of the first one.
 #

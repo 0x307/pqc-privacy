@@ -38,22 +38,18 @@ know about *before* you enable it, not after.
 
 ### Known and accepted advisories
 
-**The `cargo-deny` workflow passes, and it passes only because the two advisories below are
-known, accepted and named one by one in `advisories.ignore` in `deny.toml`, each with its
+**The `cargo-deny` workflow passes, and it passes only because the advisory below is
+known, accepted and named in `advisories.ignore` in `deny.toml`, each with its
 reason.** Nothing else is ignored, so a genuinely *new* advisory still turns the run red
 instead of landing silently on top of an accepted one. The `CI` workflow is separate.
 
 | Advisory | Crate | Reachable via |
 |---|---|---|
 | [RUSTSEC-2024-0384](https://rustsec.org/advisories/RUSTSEC-2024-0384) | `instant` v0.1.13 | `reed-solomon-erasure`'s `std` feature (default build) |
-| [RUSTSEC-2026-0620](https://rustsec.org/advisories/RUSTSEC-2026-0620) | `curve25519-dalek` v4.1.3 | `x25519-dalek` 2.0.1, inside `pqc-kem` 0.3.2 |
 
-**RUSTSEC-2026-0620:** the advisory's fix is `curve25519-dalek` 5.1.0 or later. This crate
-cannot take it, because `x25519-dalek` 2.0.1 inside the published `pqc-kem` 0.3.2 requires
-`curve25519-dalek` 4. For 4.0.0 to 4.1.3 the affected AVX-512 backend is selected only on a
-nightly compiler with AVX-512 hardware, and this crate builds on stable. It is listed in
-`deny.toml` so `cargo deny` stays green, and goes away when a `pqc-kem` release moves to
-`x25519-dalek` 3.
+**RUSTSEC-2026-0620** (`curve25519-dalek` AVX-512 backend) no longer applies: from 0.1.6-rc.1
+this crate requires `pqc-kem` 0.3.3-rc.1, which is on `x25519-dalek` 3 and `curve25519-dalek`
+5.1.
 
 **Why this is an accept and not a shrug:**
 

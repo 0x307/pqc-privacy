@@ -25,7 +25,9 @@ crate-type = ["cdylib", "rlib"]
 
 [dependencies]
 # Post-quantum KEM — ML-KEM-768/1024, FIPS 203
-pqc-kem = { version = "0.3", default-features = false }
+# 0.3.3-rc.1 is the first pqc-kem on x25519-dalek 3 (curve25519-dalek 5.1), which clears
+# RUSTSEC-2026-0620. A pre-release requirement, so it goes back to "0.3.3" at 0.1.6 final.
+pqc-kem = { version = "0.3.3-rc.1", default-features = false }
 
 # Post-quantum signatures — ML-DSA-65, FIPS 204. pqc-sig 0.5 gates each algorithm behind
 # a feature; this crate uses ML-DSA-65 only, so it enables `ml-dsa` and nothing else.

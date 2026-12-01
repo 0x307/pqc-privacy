@@ -38,11 +38,12 @@ nothing existing changed, and the wire formats and behaviour are as in 0.1.5.
   clear compiler error and an upgrade instead. `pqc-sig` and `pqc-kem` already require 1.87.
   The CI job is now `MSRV (Rust 1.87.0, build + test)`.
 - **Lockfile refresh:** `ctutils` 0.4.2 to 0.4.8, `pqc-sig` 0.5.0 to 0.5.2, `pqc-kem` 0.3.1
-  to 0.3.2. Dependency requirements in `Cargo.toml` are unchanged. `tests/byte_identity.rs`
-  passes unchanged.
-- `cargo deny --all-features check` passes. It still carries the accepted ignore for
-  RUSTSEC-2024-0384 (`instant`, via `reed-solomon-erasure`) and now one for RUSTSEC-2026-0620
-  (`curve25519-dalek` AVX-512 backend), with the reasons in `deny.toml` and `SECURITY.md`.
+  to 0.3.3-rc.1. `tests/byte_identity.rs` passes unchanged.
+- **`pqc-kem` requirement `0.3` to `0.3.3-rc.1`,** the first pqc-kem on `x25519-dalek` 3
+  (`curve25519-dalek` 5.1), which clears RUSTSEC-2026-0620. A pre-release requirement for this
+  release candidate; 0.1.6 final requires `pqc-kem` 0.3.3.
+- `cargo deny --all-features check` passes. Its only ignore is the accepted RUSTSEC-2024-0384
+  (`instant`, via `reed-solomon-erasure`), with the reason in `deny.toml` and `SECURITY.md`.
 
 - Two `% 2 == 0` tests in `zk::snark` (Merkle sibling selection) are written as
   `is_multiple_of(2)`, because clippy with MSRV 1.87 flags the old form under `-D warnings`.
