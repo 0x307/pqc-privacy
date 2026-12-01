@@ -38,16 +38,18 @@ know about *before* you enable it, not after.
 
 ### Known and accepted advisories
 
-**The `cargo-deny` workflow is expected to fail, and a red run there is the correct,
-intended state — not a broken build.** The advisory below is known, accepted, and
-deliberately *not* suppressed: `advisories.ignore` in `deny.toml` is empty, so nothing is
-hidden from the tool. That is what keeps a genuinely *new* advisory visible instead of
-letting it land silently on top of an already-accepted one. The `CI` workflow is separate
-and is the one that must stay green.
+**The `cargo-deny` workflow passes, and it passes only because the advisory below is
+known, accepted and named in `advisories.ignore` in `deny.toml`, each with its
+reason.** Nothing else is ignored, so a genuinely *new* advisory still turns the run red
+instead of landing silently on top of an accepted one. The `CI` workflow is separate.
 
 | Advisory | Crate | Reachable via |
 |---|---|---|
 | [RUSTSEC-2024-0384](https://rustsec.org/advisories/RUSTSEC-2024-0384) | `instant` v0.1.13 | `reed-solomon-erasure`'s `std` feature (default build) |
+
+**RUSTSEC-2026-0620** (`curve25519-dalek` AVX-512 backend) no longer applies: from 0.1.6-rc.1
+this crate requires `pqc-kem` 0.3.3-rc.1, which is on `x25519-dalek` 3 and `curve25519-dalek`
+5.1.
 
 **Why this is an accept and not a shrug:**
 

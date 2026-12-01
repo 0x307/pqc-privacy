@@ -7,6 +7,60 @@ adheres to the breaking-change and deprecation rules in
 [`STABILITY.md`](./STABILITY.md) rather than strict SemVer prior to `1.0.0` — see that
 document for what counts as breaking inside `0.x`.
 
+## [0.1.6-rc.1] - Unreleased
+
+Adds `privacy::erasure`, moves the MSRV to 1.87 for a security fix, refreshes the lockfile
+and relabels `keyhop` as experimental. The only API change is the addition of `erasure`:
+nothing existing changed, and the wire formats and behaviour are as in 0.1.5.
+
+### Added
+
+- **`privacy::erasure`: Reed-Solomon k-of-n erasure coding on its own** (additive, no change
+  to any existing item). `split(data, k, n)` returns `n` equal-length shards and
+  `join(shards, k, n)` rebuilds the input from any `k` of them, `None` marking a lost one.
+  It is the layer `vault::SanctuaryVault` already used, without the AES-GCM around it, and
+  `SanctuaryVault` itself is unchanged. No encryption, hashing or randomness is on the path,
+  and a present-but-altered shard is not detected. The input length must be a non-zero
+  multiple of `k`, and no length is stored in the shards. Errors are the new `ErasureError`
+  (invalid `k`/`n`, empty input, length not a multiple of `k`, wrong slot count, too few
+  shards, unequal or empty shards); neither function panics on caller input. Tests cover
+  every `k`-subset and every `(k-1)`-subset of every shape up to `n = 8`, with a control that
+  adding one shard to a refused set rebuilds. `reed-solomon-erasure` builds for
+  `wasm32-unknown-unknown`.
+
+### Changed
+
+- **MSRV raised from 1.85 to 1.87** (security exception, see `STABILITY.md` section 2).
+  `ctutils` 0.4.4, the fix for RUSTSEC-2026-0385 (non-constant-time mask generation and
+  `u128` comparisons, reached through `hybrid-array` and `ml-kem`), requires rustc 1.87.
+  Rust 1.85 and 1.86 are dropped. Keeping 1.85 would have left every user on those versions
+  resolving the vulnerable `ctutils` 0.4.2 with no warning. With the MSRV at 1.87 they get a
+  clear compiler error and an upgrade instead. `pqc-sig` and `pqc-kem` already require 1.87.
+  The CI job is now `MSRV (Rust 1.87.0, build + test)`.
+- **Lockfile refresh:** `ctutils` 0.4.2 to 0.4.8, `pqc-sig` 0.5.0 to 0.5.2, `pqc-kem` 0.3.1
+  to 0.3.3-rc.1. `tests/byte_identity.rs` passes unchanged.
+- **`pqc-kem` requirement `0.3` to `0.3.3-rc.1`,** the first pqc-kem on `x25519-dalek` 3
+  (`curve25519-dalek` 5.1), which clears RUSTSEC-2026-0620. A pre-release requirement for this
+  release candidate; 0.1.6 final requires `pqc-kem` 0.3.3.
+- `cargo deny --all-features check` passes. Its only ignore is the accepted RUSTSEC-2024-0384
+  (`instant`, via `reed-solomon-erasure`), with the reason in `deny.toml` and `SECURITY.md`.
+
+- Two `% 2 == 0` tests in `zk::snark` (Merkle sibling selection) are written as
+  `is_multiple_of(2)`, because clippy with MSRV 1.87 flags the old form under `-D warnings`.
+  Same result for every input.
+
+### Documentation
+
+- `STABILITY.md` gains the security exception to the breaking-change rules, worded as in
+  `pqc-kem`.
+- The README family table lists all nine crates, with `aethel-auth` as Preview, as in
+  `pqc-sig` and `pqc-kem`. The crate-level docs carry the same table.
+- **`keyhop` is relabelled experimental: not yet suitable for key establishment.** The README
+  moves it out of "Real, standards-anchored cryptography" into its own "Experimental" group,
+  and the crate docs, the module docs and the quickstart examples no longer call it key
+  establishment. Documentation and comments only: no change to `keyhop`'s code, API or
+  behaviour.
+
 ## [0.1.5] - 2026-10-22
 
 Moves to `pqc-sig` 0.5. No change to the API, the wire formats or behaviour.

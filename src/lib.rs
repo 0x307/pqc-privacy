@@ -15,10 +15,11 @@
 //! | [`chaos`]       | Real Chua/Rössler ODE integration; deterministic output, not entropy | simulated |
 //! | `enclave`       | Local page access-control table; AES-GCM-encrypted at rest | simulated, **non-default** (`enclave` feature) |
 //! | [`ledger`]      | Local map with SHA-256 tuple IDs; no real chain          | simulated |
-//! | [`keyhop`]      | ML-KEM-768 (FIPS 203) + HKDF-SHA256 + AES-GCM-256 key ratchet | real |
+//! | [`keyhop`]      | Key ratchet over ML-KEM-768 + HKDF-SHA256 + AES-GCM-256 | experimental, not yet suitable for key establishment |
 //! | `genomic`       | ASCII-character hashing and string-diff login; no real genomic/biometric processing | toy, **non-default** (`genomic` feature) |
 //! | [`interfaces`]  | Capability structs, ML-DSA-65-signed attestation         | real (signing) |
 //! | [`vault`]       | AES-GCM-256 + Reed-Solomon k-of-n erasure sharding        | real |
+//! | [`erasure`]     | Reed-Solomon k-of-n `split` / `join` on its own; no crypto, hashing or randomness | real |
 //! | [`messenger`]   | AES-GCM-256 message encryption; no P2P transport          | real (crypto) |
 //! | [`viewer`]      | AES-GCM-256 document encryption                           | real |
 //! | [`dp`]          | Laplace/Gaussian noise, Rényi bound; simple budget composition | real |
@@ -51,19 +52,22 @@
 //!
 //! ## The 0x307 crate family
 //!
-//! `pqc-privacy` is one of six open-source crates from [0x307](https://0x307.com/crates), held to one
+//! `pqc-privacy` is one of nine open-source crates from [0x307](https://0x307.com/crates), held to one
 //! audit and stability standard.
 //!
-//! | Crate | Tier | What it does |
-//! |---|---|---|
-//! | [pqc-sig](https://crates.io/crates/pqc-sig) | Production | ML-DSA, SLH-DSA and FN-DSA signatures (FIPS 204/205/206) |
-//! | [pqc-kem](https://crates.io/crates/pqc-kem) | Production | ML-KEM (FIPS 203), the X25519 + ML-KEM-768 hybrid, X-Wing, and sealed boxes |
-//! | [aethel-core](https://crates.io/crates/aethel-core) | Production | Post-quantum anonymous identity: a separate identifier per context, context-bound ML-DSA signing |
-//! | [aethel-sdk](https://crates.io/crates/aethel-sdk) | Preview | The SDK over aethel-core, and the place to start |
-//! | [aethel-vault](https://crates.io/crates/aethel-vault) | Preview | Agent-held wallet: policy-gated x402 / EIP-3009 signing with ML-DSA-65 spend records |
-//! | [pqc-privacy](https://crates.io/crates/pqc-privacy) (this crate) | Lab | Research bundle, kept off every identity and payment path |
+//! | Crate | Tier | What it does | Builds on |
+//! |---|---|---|---|
+//! | [pqc-kem](https://crates.io/crates/pqc-kem) | Production | ML-KEM (FIPS 203), the X25519 + ML-KEM-768 hybrid, X-Wing, and sealed boxes | none in the family |
+//! | [pqc-sig](https://crates.io/crates/pqc-sig) | Production | ML-DSA, SLH-DSA and FN-DSA signatures (FIPS 204/205/206) | none in the family |
+//! | [aethel-core](https://crates.io/crates/aethel-core) | Production | Post-quantum anonymous identity: a separate identifier per context, context-bound ML-DSA signing | pqc-sig 0.5 |
+//! | [aethel-auth](https://crates.io/crates/aethel-auth) | Preview | Delegated authority for agent identities: login proofs, bounded delegation, step-up approval, revocation | aethel-core 0.7 |
+//! | [aethel-sdk](https://crates.io/crates/aethel-sdk) | Preview | The SDK over aethel-core, and the place to start | pqc-sig 0.5 (aethel-core 0.7 vendored) |
+//! | [erand-nats](https://crates.io/crates/erand-nats) | Preview | A post-quantum NATS client inside a WASM component | pqc-kem 0.2, pqc-sig 0.4 |
+//! | [witan](https://crates.io/crates/witan) | Preview | Post-quantum gossip engine with message-level authentication, as a WASM component | pqc-kem 0.2, pqc-sig 0.4 |
+//! | [aethel-vault](https://crates.io/crates/aethel-vault) | Lab | Agent-held wallet: policy-gated x402 / EIP-3009 signing with ML-DSA-65 spend records | aethel-core 0.7 |
+//! | [pqc-privacy](https://crates.io/crates/pqc-privacy) (this crate) | Lab | Research bundle, kept off every identity and payment path | pqc-kem 0.3, pqc-sig 0.5 |
 //!
-//! **Production** crates are thin, standards-bound libraries meant to be depended on today. **Preview** crates work and are published, with APIs still settling. **Lab** crates are research, never on an identity or payment path.
+//! **Production** crates are thin, standards-bound libraries meant to be depended on today. **Preview** crates work and are published, with APIs still settling. **Lab** crates are research and experiments: try them, but keep them off a production identity or payment path.
 //!
 //! **Runnable examples:** [0x307/examples](https://github.com/0x307/examples), one program per
 //! crate, pinned to the published versions.
@@ -114,7 +118,7 @@ pub mod ledger;
 pub mod fhe;
 
 // ── QFKH ──────────────────────────────────────────────────────────────────────
-/// Quantum Fast Key Hopping protocol.
+/// Quantum Fast Key Hopping protocol. Experimental: not yet suitable for key establishment.
 pub mod keyhop;
 
 // ── Genomic (non-default) ───────────────────────────────────────────────────
@@ -131,6 +135,8 @@ pub mod interfaces;
 // ── Sanctuary Vault ───────────────────────────────────────────────────────────
 /// Sanctuary Vault ransomware-proof storage system.
 pub mod vault;
+// Documented by the module's own `//!` block, so its links resolve inside the module.
+pub mod erasure;
 
 // ── Sovereign Messenger ───────────────────────────────────────────────────────
 /// Sovereign Messenger with P2P direct mode.

@@ -1,7 +1,10 @@
 //! Quantum Fast Key Hopping (QFKH) Protocol
 //!
 //! Rapid key rotation expiring ML-KEM keys every ≤1 ms using chaos-seeded
-//! ratchets. Achieves post-quantum forward secrecy against harvest-now-decrypt-later.
+//! ratchets.
+//!
+//! **Experimental: not yet suitable for key establishment.** Do not use this module to
+//! establish keys for anything you need to protect.
 
 use crate::error::PrivacyError;
 use crate::types::EphemeralKey;

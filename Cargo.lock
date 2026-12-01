@@ -250,21 +250,21 @@ dependencies = [
 
 [[package]]
 name = "ctutils"
-version = "0.4.2"
+version = "0.4.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7d5515a3834141de9eafb9717ad39eea8247b5674e6066c404e8c4b365d2a29e"
+checksum = "261af4dc7a06ea8a527a8717d8cbba3417530d6ea14e1edb3de6b67806be474f"
 dependencies = [
  "cmov",
 ]
 
 [[package]]
 name = "curve25519-dalek"
-version = "4.1.3"
+version = "5.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "97fb8b7c4503de7d6ae7b42ab72a5a59857b4c937ec27a3d4539dba95b5ab2be"
+checksum = "94c1aa5a9b7626ed65ac0cf5ea9d4f1547af89017fbac20bd4de40022fff516f"
 dependencies = [
  "cfg-if",
- "cpufeatures 0.2.17",
+ "cpufeatures 0.3.0",
  "curve25519-dalek-derive",
  "fiat-crypto",
  "rustc_version",
@@ -316,9 +316,9 @@ dependencies = [
 
 [[package]]
 name = "fiat-crypto"
-version = "0.2.9"
+version = "0.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "28dea519a9695b9977216879a3ebfddf92f1c08c05d984f8996aecd6ecdc811d"
+checksum = "64cd1e32ddd350061ae6edb1b082d7c54915b5c672c389143b9a63403a109f24"
 
 [[package]]
 name = "find-msvc-tools"
@@ -691,9 +691,9 @@ dependencies = [
 
 [[package]]
 name = "pqc-kem"
-version = "0.3.1"
+version = "0.3.3-rc.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "38dda50ddbfbafc07edb6829c93926b1dc151fa27f8c97a0e48b757c7a9f45ff"
+checksum = "448616de865fd9be19e0dc7583741114e715e86901abdfd849a6e72df69de106"
 dependencies = [
  "base64ct",
  "bs58",
@@ -713,7 +713,7 @@ dependencies = [
 
 [[package]]
 name = "pqc-privacy"
-version = "0.1.5"
+version = "0.1.6-rc.1"
 dependencies = [
  "aes-gcm",
  "base64ct",
@@ -743,17 +743,17 @@ dependencies = [
 
 [[package]]
 name = "pqc-sig"
-version = "0.5.0"
+version = "0.5.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e2e9ac94c70f9020a13eeacf14e2a755706ea09b7ef75857e6a49fca774d3731"
+checksum = "5666d960342051e9d521d044c92e6f7a427b1ae9123f320bc949b144643d46e0"
 dependencies = [
  "base64ct",
  "bs58",
+ "ctutils",
  "ml-dsa",
  "rand_core 0.6.4",
  "serde",
  "serde_json",
- "subtle",
  "thiserror",
  "zeroize",
 ]
@@ -1178,12 +1178,12 @@ checksum = "712e227841d057c1ee1cd2fb22fa7e5a5461ae8e48fa2ca79ec42cfc1931183f"
 
 [[package]]
 name = "x25519-dalek"
-version = "2.0.1"
+version = "3.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c7e468321c81fb07fa7f4c636c3972b9100f0346e5b6a9f2bd0603a52f7ed277"
+checksum = "e7e8131a03190127fb2263afc72b322ecadae46b6ff8c6f399ff5d02f5559af6"
 dependencies = [
  "curve25519-dalek",
- "rand_core 0.6.4",
+ "rand_core 0.10.1",
  "zeroize",
 ]
 

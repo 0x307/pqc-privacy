@@ -345,7 +345,7 @@ pub(crate) fn merkle_path_of(leaves: &[Vec<u8>], index: usize) -> Vec<Vec<u8>> {
     let mut idx = index;
 
     while current.len() > 1 {
-        let sibling_idx = if idx % 2 == 0 {
+        let sibling_idx = if idx.is_multiple_of(2) {
             // left node — sibling is right
             if idx + 1 < current.len() { idx + 1 } else { idx }
         } else {
@@ -388,7 +388,7 @@ pub(crate) fn verify_merkle_path(
     for sibling in path {
         let mut hasher = Sha256::new();
         hasher.update(b"merkle-node-v1");
-        if index % 2 == 0 {
+        if index.is_multiple_of(2) {
             // current is left, sibling is right
             hasher.update(&current);
             hasher.update(sibling);
