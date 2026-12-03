@@ -7,7 +7,7 @@ adheres to the breaking-change and deprecation rules in
 [`STABILITY.md`](./STABILITY.md) rather than strict SemVer prior to `1.0.0` — see that
 document for what counts as breaking inside `0.x`.
 
-## [0.1.6] - Unreleased
+## [0.1.6] - 2026-12-03
 
 The final release of 0.1.6. It carries everything in 0.1.6-rc.1 (below: `privacy::erasure`,
 MSRV 1.87, the lockfile refresh, the `keyhop` relabel) plus a dependency fix for consumers
