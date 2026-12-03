@@ -7,6 +7,46 @@ adheres to the breaking-change and deprecation rules in
 [`STABILITY.md`](./STABILITY.md) rather than strict SemVer prior to `1.0.0` — see that
 document for what counts as breaking inside `0.x`.
 
+## [0.1.6] - Unreleased
+
+The final release of 0.1.6. It carries everything in 0.1.6-rc.1 (below: `privacy::erasure`,
+MSRV 1.87, the lockfile refresh, the `keyhop` relabel) plus a dependency fix for consumers
+that build for `wasm32-unknown-unknown` or run `cargo deny`. No API change, and the wire
+formats and behaviour are as in 0.1.5. `tests/byte_identity.rs` and every existing test pass
+unchanged.
+
+### Changed
+
+- **`reed-solomon-erasure` is used with `default-features = false`** under every feature
+  set, including `std` and `wasm`. Its `std` feature pulled in `parking_lot` 0.11 and
+  `instant`, which is unmaintained (RUSTSEC-2024-0384). `privacy::erasure` and
+  `vault::SanctuaryVault` use only `reed_solomon_erasure::galois_8` and `alloc`; without
+  `std` the crate uses a `spin` mutex instead. `instant` and `parking_lot` are no longer in
+  the dependency graph for any feature set.
+- **The RUSTSEC-2024-0384 ignore is removed from `deny.toml`.** `advisories.ignore` is now
+  empty and `cargo deny --all-features check` passes. SECURITY.md records the change.
+- **The `wasm` feature no longer depends on `instant`** (`dep:instant` and
+  `instant/wasm-bindgen`). That shim existed only to make `parking_lot` 0.11 work on wasm.
+- **`rand` no longer enables its `getrandom` feature, and the `wasm` feature no longer enables
+  `rand_core/getrandom`.** Nothing outside tests calls `OsRng` or `thread_rng()`: `rand` is
+  used only for the `Rng` trait in `fhe`, and key generation takes a caller-supplied RNG.
+  `getrandom` 0.2 has no `wasm32-unknown-unknown` backend without its `js` feature, so on
+  0.1.6-rc.1 a downstream crate that depended on `pqc-privacy` and built for that target
+  failed to compile unless it enabled `getrandom/js` itself. It now builds. Tests still get
+  `OsRng` through the `rand` dev-dependency. The `wasm` feature keeps its own `getrandom`
+  (`js`) and `getrandom` 0.4 (`wasm_js`) entries.
+
+### Fixed
+
+- `cargo update -p pin-project-lite` (0.2.17 to 0.2.19): 0.2.17 is yanked, which made
+  `cargo deny` fail (`yanked = "deny"`). It is reached through `js-sys` under `wasm`.
+
+### CI
+
+- The WASM job also runs `cargo build --target wasm32-unknown-unknown --locked`, the
+  default-feature build a downstream consumer gets, so the `getrandom` failure above cannot
+  return unnoticed.
+
 ## [0.1.6-rc.1] - 2026-12-01
 
 Adds `privacy::erasure`, moves the MSRV to 1.87 for a security fix, refreshes the lockfile
