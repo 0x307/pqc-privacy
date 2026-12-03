@@ -439,7 +439,7 @@ cargo test --test integration_test:
 |---------|-------------|
 | `default` | Enables `std` feature |
 | `std` | Standard library support (sha2/std, serde/std, etc.) |
-| `wasm` | WASM target: wasm-bindgen, js-sys, getrandom/js, instant/wasm-bindgen |
+| `wasm` | WASM target: wasm-bindgen, js-sys, getrandom/js |
 | `genomic` | Compiles the `genomic` module (ASCII-hash "QTAID" tokenization and string-diff "biometric" login — see [above](#what-runs-today-vs-what-is-designed)). Off by default. |
 | `enclave` | Compiles the `enclave` module (local page access-control table, no real hardware isolation — see [above](#what-runs-today-vs-what-is-designed)). Off by default. |
 

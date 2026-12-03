@@ -38,40 +38,18 @@ know about *before* you enable it, not after.
 
 ### Known and accepted advisories
 
-**The `cargo-deny` workflow passes, and it passes only because the advisory below is
-known, accepted and named in `advisories.ignore` in `deny.toml`, each with its
-reason.** Nothing else is ignored, so a genuinely *new* advisory still turns the run red
-instead of landing silently on top of an accepted one. The `CI` workflow is separate.
+**None.** `advisories.ignore` in `deny.toml` is empty and the `cargo-deny` workflow passes
+on the full feature surface. A new advisory, license, ban or source finding turns the run
+red and needs its own decision recorded here. The `CI` workflow is separate.
 
-| Advisory | Crate | Reachable via |
-|---|---|---|
-| [RUSTSEC-2024-0384](https://rustsec.org/advisories/RUSTSEC-2024-0384) | `instant` v0.1.13 | `reed-solomon-erasure`'s `std` feature (default build) |
+**RUSTSEC-2024-0384** (`instant`, unmaintained) was accepted from 2026-09-01 (0X3-119) and
+is resolved in 0.1.6. It arrived through `reed-solomon-erasure`'s `std` feature, which pulls
+`parking_lot` 0.11. The erasure code here needs only `reed_solomon_erasure::galois_8` and
+`alloc`, so 0.1.6 uses the crate with `default-features = false` (it then uses a `spin`
+mutex), which drops `parking_lot` and `instant` from every feature set. The `wasm` feature's
+own `instant/wasm-bindgen` shim, which existed only to make that `parking_lot` work on
+wasm, was removed with it.
 
 **RUSTSEC-2026-0620** (`curve25519-dalek` AVX-512 backend) no longer applies: from 0.1.6-rc.1
 this crate requires `pqc-kem` 0.3.3-rc.1, which is on `x25519-dalek` 3 and `curve25519-dalek`
 5.1.
-
-**Why this is an accept and not a shrug:**
-
-- **No safe upgrade exists.** `reed-solomon-erasure` v6.0.0 pins `parking_lot = "0.11.2"`
-  exactly in its own `Cargo.toml`, and `parking_lot` 0.11's WASM time support depends on the
-  unmaintained `instant` crate. `parking_lot` 0.12+ dropped `instant` in favor of `web-time`,
-  but this crate has no way to force that upgrade — it isn't our dependency declaration to
-  change, and `reed-solomon-erasure` (last published 2021) has no newer release that bumps
-  it. `cargo deny` itself reports "No safe upgrade is available!" for this advisory.
-- **This is a maintenance-capacity advisory, not a known vulnerability.** No CVE, no exploit
-  — the crate author recommends migrating callers to `web-time`, which is `parking_lot`'s
-  call to make, not ours.
-- **Reachable only via `reed-solomon-erasure`'s real erasure-coding implementation**, used by
-  `vault` for genuine k-of-n Reed-Solomon sharding (see the README's "What runs today vs.
-  what is designed"). Dropping `reed-solomon-erasure` to avoid this advisory would mean
-  losing real, working cryptographic-adjacent functionality to route around a
-  maintenance-status advisory with no exploit — not a trade worth making.
-
-**Revisit trigger:** if `reed-solomon-erasure` publishes a release that bumps its
-`parking_lot` dependency past 0.11 (dropping `instant`), update to it and this entry goes
-away. Anything failing beyond this one advisory — a new RUSTSEC ID, a license, a ban, or a
-source — is *not* covered by this acceptance and needs its own decision recorded here.
-
-Decision recorded 2026-09-01 (0X3-119), following the `pqc-kem`/P1-06 accept-and-document
-pattern.
