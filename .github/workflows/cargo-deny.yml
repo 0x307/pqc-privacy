@@ -2,24 +2,13 @@ name: cargo-deny
 
 # Dependency advisory / license / ban / source scanning (0X3-119 / P1-06 pattern).
 #
-# This workflow passes today because one known advisory is named in `deny.toml`'s
-# `advisories.ignore`, each with its reason (also recorded in SECURITY.md). Anything else
-# turns it red. The rest of this note is the history of the first one.
+# This workflow passes with an empty `advisories.ignore` in `deny.toml`. Anything that turns
+# it red is new: a RUSTSEC ID, a license, a ban or a source.
 #
-# 0X3-119 ran cargo-deny for real against this crate. The `advisories` check failed on one
-# finding: RUSTSEC-2024-0384 (`instant`, unmaintained), pulled in transitively via
-# `reed-solomon-erasure`'s pinned `parking_lot = "0.11.2"` dependency — real erasure-coding
-# code used by `vault` in the default build, not an opt-in feature. No safe upgrade exists;
-# `reed-solomon-erasure` has not published a release that bumps past `parking_lot` 0.11. Ed's
-# recorded decision (SECURITY.md, 2026-09-01) is ACCEPT AND DOCUMENT, not suppress:
-#
-#   - The accepted RUSTSEC IDs are listed in SECURITY.md with their rationale, and are the
-#     only entries in `deny.toml`'s `advisories.ignore`.
-#   - A red run here is what surfaces a GENUINELY NEW advisory landing on top of them.
-#
-# This lives in its own workflow file rather than in ci.yml so this permanent, expected red
-# does not drag the main CI badge down on a public repo. "Non-blocking" here means SEPARATE
-# FROM ci.yml AND NOT A REQUIRED STATUS CHECK -- it does NOT mean the failure is hidden.
+# History: 0X3-119 accepted RUSTSEC-2024-0384 (`instant`, unmaintained), which arrived
+# through `reed-solomon-erasure`'s `std` feature (`parking_lot` 0.11). From 0.1.6 this crate
+# uses `reed-solomon-erasure` with `default-features = false`, `instant` and `parking_lot`
+# are gone from the graph, and the ignore was removed (SECURITY.md has the record).
 #
 # Do not add `continue-on-error: true` to make this report green. Add an entry to
 # `advisories.ignore` only with a reason recorded in SECURITY.md.
@@ -118,12 +107,8 @@ jobs:
               `Check the run output for which category (advisories / bans / licenses /`,
               `sources) failed.`,
               ``,
-              `**Before treating this as new:** RUSTSEC-2024-0384 (\`instant\`, via`,
-              `\`reed-solomon-erasure\`) is already known and accepted, see`,
-              `[SECURITY.md](../blob/main/SECURITY.md#known-and-accepted-advisories).`,
-              `This job fires on that too, by design. What matters is whether anything is`,
-              `failing *beyond* that one advisory -- a new RUSTSEC ID, a license, a ban, or`,
-              `a source.`,
+              `\`advisories.ignore\` in deny.toml is empty, so any failure here is new: a`,
+              `RUSTSEC ID, a license, a ban or a source.`,
               ``,
               `Record the decision -- resolved, accepted, or blocking -- in SECURITY.md.`,
             ].join("\n");

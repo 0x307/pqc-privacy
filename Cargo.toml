@@ -79,7 +79,7 @@ subtle = { version = "2", default-features = false }
 miniz_oxide = { version = "0.9", default-features = false, features = ["with-alloc"] }
 
 # Reed-Solomon erasure coding for k-of-n vault sharding
-reed-solomon-erasure = { version = "6", default-features = false, features = ["std"] }
+reed-solomon-erasure = { version = "6", default-features = false }
 
 # Optional: WASM bindings
 wasm-bindgen = { version = "0.2", optional = true }
@@ -90,9 +90,6 @@ getrandom = { version = "0.2", optional = true }
 
 # Optional: WASM entropy v0.4 (for crypto-common / ml-kem transitive dep)
 getrandom04 = { package = "getrandom", version = "0.4", optional = true }
-
-# Optional: instant with wasm-bindgen feature (for parking_lot on WASM)
-instant = { version = "0.1", optional = true }
 
 [features]
 default = ["std"]
@@ -118,8 +115,6 @@ wasm = [
     "rand_core/getrandom",
     "dep:getrandom04",
     "getrandom04/wasm_js",
-    "dep:instant",
-    "instant/wasm-bindgen",
 ]
 
 # genomic: QTAID nano-tokenization + biometric login. Off by default — see
