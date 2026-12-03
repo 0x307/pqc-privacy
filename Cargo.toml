@@ -49,11 +49,12 @@ hex      = { version = "0.4", default-features = false, features = ["alloc"] }
 # RNG abstraction — caller provides RNG
 rand_core = { version = "0.6", default-features = false }
 
-# RNG for FHE polynomial generation. Deliberately WITHOUT "std"/"std_rng":
-# those exist only to provide `rand::thread_rng()`, which this crate no longer
-# uses — key generation takes a caller-supplied RNG instead, which is what keeps
-# the no_std build honest and matches the convention in pqc-kem/pqc-sig/aethel-core.
-rand = { version = "0.8", default-features = false, features = ["getrandom"] }
+# `rand` for the `Rng` trait used by FHE polynomial generation. Deliberately without
+# "std"/"std_rng"/"getrandom": nothing outside tests calls `OsRng` or `thread_rng()` (key
+# generation takes a caller-supplied RNG), and `getrandom` 0.2 refuses to compile on
+# wasm32-unknown-unknown without its `js` feature. Tests get `OsRng` from the
+# dev-dependency below.
+rand = { version = "0.8", default-features = false }
 
 # BLAKE3 — integrity hashing for FHE ciphertexts
 blake3 = { version = "1.5", default-features = false }
@@ -112,7 +113,6 @@ wasm = [
     "dep:js-sys",
     "dep:getrandom",
     "getrandom/js",
-    "rand_core/getrandom",
     "dep:getrandom04",
     "getrandom04/wasm_js",
 ]

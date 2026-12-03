@@ -129,6 +129,14 @@ jobs:
       - name: cargo build --target wasm32-unknown-unknown --features wasm
         run: cargo build --target wasm32-unknown-unknown --features wasm --locked --verbose
 
+      # What a downstream wasm consumer gets without the `wasm` feature. This went red when
+      # `rand` always enabled `getrandom` 0.2, which has no `wasm32-unknown-unknown` backend
+      # without its `js` feature (0.1.6-rc.1). Keeps that from coming back unnoticed.
+      # (`--no-default-features` is not usable here: the crate is not yet no_std-clean, see
+      # the note above this job.)
+      - name: cargo build --target wasm32-unknown-unknown (no OS RNG needed)
+        run: cargo build --target wasm32-unknown-unknown --locked --verbose
+
   # Builds and tests the actual PACKAGED artifact (what `cargo add` / crates.io consumers
   # get), not the working tree. `cargo package` re-verifies by extracting the package into
   # target/package/<name>-<ver>/ and building there; we then run tests from that same
