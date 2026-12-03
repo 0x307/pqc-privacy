@@ -49,7 +49,7 @@ jobs:
           - licenses
           - sources
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: EmbarkStudios/cargo-deny-action@v2
         with:
           command: check ${{ matrix.checks }}
@@ -75,7 +75,7 @@ jobs:
       issues: write
     steps:
       - name: Open or update issue for failing cargo-deny scan
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const title = "cargo-deny scan failed";
