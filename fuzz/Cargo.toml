@@ -1,0 +1,22 @@
+[package]
+name = "pqc-privacy-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2021"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+pqc-privacy = { path = ".." }
+
+# Not part of the root crate's workspace, and never published.
+[workspace]
+
+[[bin]]
+name = "erasure_join"
+path = "fuzz_targets/erasure_join.rs"
+test = false
+doc = false
+bench = false

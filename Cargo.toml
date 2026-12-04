@@ -11,6 +11,7 @@ homepage = "https://0x307.com/crates"
 documentation = "https://docs.rs/pqc-privacy"
 keywords    = ["privacy", "post-quantum", "ml-kem", "wasm", "cryptography"]
 categories  = ["cryptography", "wasm"]
+exclude     = ["fuzz/"]
 
 # lib name kept as `privacy` (not `pqc_privacy`) for import ergonomics: every
 # doctest, README example, and downstream `use privacy::...` stays valid, and
