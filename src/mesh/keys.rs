@@ -159,7 +159,7 @@ pub fn generate_keypair(chaos_seed: &[u8]) -> Result<(Vec<u8>, Vec<u8>), Privacy
 
     let ek = keypair.public_key();
     let dk = keypair.secret_key();
-    Ok((ek.bytes, dk.bytes.clone()))
+    Ok((ek.bytes, dk.as_bytes().to_vec()))
 }
 
 /// Encapsulate to an ML-KEM-768 encapsulation key.
@@ -218,7 +218,7 @@ pub fn encapsulate(encapsulation_key_bytes: &[u8]) -> Result<(Vec<u8>, Vec<u8>),
     let (ct, ss) = MlKem768Keypair::encapsulate(&mut rng, &ek)
         .map_err(|e| PrivacyError::Internal(alloc::format!("ML-KEM-768 encapsulate failed: {:?}", e)))?;
 
-    Ok((ct.bytes, ss.bytes.clone()))
+    Ok((ct.bytes, ss.as_bytes().to_vec()))
 }
 
 /// Decapsulate an ML-KEM-768 ciphertext using the decapsulation key.
@@ -233,7 +233,7 @@ pub fn decapsulate(decapsulation_key_bytes: &[u8], ciphertext: &[u8]) -> Result<
     let ss = keypair.decapsulate(&ct)
         .map_err(|e| PrivacyError::Internal(alloc::format!("ML-KEM-768 decapsulate failed: {:?}", e)))?;
 
-    Ok(ss.bytes.clone())
+    Ok(ss.as_bytes().to_vec())
 }
 
 impl KeyManager {

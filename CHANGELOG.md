@@ -7,6 +7,12 @@ adheres to the breaking-change and deprecation rules in
 [`STABILITY.md`](./STABILITY.md) rather than strict SemVer prior to `1.0.0` — see that
 document for what counts as breaking inside `0.x`.
 
+## [Unreleased]
+
+### Changed
+
+- Requires `pqc-kem` 0.4 and `pqc-sig` 0.6. No change to this crate's API or wire formats.
+
 ## [0.1.6] - 2026-12-03
 
 The final release of 0.1.6. It carries everything in 0.1.6-rc.1 (below: `privacy::erasure`,
