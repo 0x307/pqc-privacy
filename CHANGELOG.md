@@ -9,7 +9,7 @@ document for what counts as breaking inside `0.x`.
 
 ## [Unreleased]
 
-## [0.1.7] - Unreleased
+## [0.1.7] - 2026-12-11
 
 ### Changed
 
