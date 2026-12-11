@@ -9,6 +9,8 @@ document for what counts as breaking inside `0.x`.
 
 ## [Unreleased]
 
+## [0.1.7] - Unreleased
+
 ### Changed
 
 - Requires `pqc-kem` 0.4 and `pqc-sig` 0.6. No change to this crate's API or wire formats.
