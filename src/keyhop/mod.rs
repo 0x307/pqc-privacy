@@ -78,7 +78,7 @@ impl QfkhRatchet {
 
         let ek = keypair.public_key();
         let dk = keypair.secret_key();
-        Ok((dk.bytes.clone(), ek.bytes))
+        Ok((dk.as_bytes().to_vec(), ek.bytes))
     }
 
     /// Responder side: encapsulate to initiator's encapsulation key.
@@ -106,7 +106,7 @@ impl QfkhRatchet {
             .map_err(|e| PrivacyError::Internal(alloc::format!("ML-KEM-768 respond failed: {:?}", e)))?;
 
         let mut ss_arr = [0u8; 32];
-        let ss_bytes = ss.bytes.clone();
+        let ss_bytes = ss.as_bytes().to_vec();
         let copy_len = ss_bytes.len().min(32);
         ss_arr[..copy_len].copy_from_slice(&ss_bytes[..copy_len]);
 
@@ -132,7 +132,7 @@ impl QfkhRatchet {
             .map_err(|e| PrivacyError::Internal(alloc::format!("ML-KEM-768 decapsulate failed: {:?}", e)))?;
 
         let mut ss_arr = [0u8; 32];
-        let ss_bytes = ss.bytes.clone();
+        let ss_bytes = ss.as_bytes().to_vec();
         let copy_len = ss_bytes.len().min(32);
         ss_arr[..copy_len].copy_from_slice(&ss_bytes[..copy_len]);
 
