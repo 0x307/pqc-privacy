@@ -292,7 +292,7 @@ interface dp-engine {
 // TupleChain Semantic Ledger with Expiry-Bound Tuples (TCSL-EBT)
 //
 // Five-tuple semantic ledger: (subject, predicate, object, proof, expiry).
-// Supports homomorphic operations, DP-noised expiry, and Wyqcc L1 anchoring.
+// Supports homomorphic operations, DP-noised expiry, and ledger anchoring.
 //
 // WASM API:
 //
@@ -316,7 +316,7 @@ interface dp-engine {
 //   Prune expired tuples. Returns count pruned.
 //
 // tuple_anchor_all: func() -> string
-//   Anchor all un-anchored tuples to Wyqcc L1. Returns Merkle root hex.
+//   Anchor all un-anchored tuples. Returns Merkle root hex.
 //
 // tuple_active_count: func(now_ms: u64) -> u32
 //   Returns count of active (non-expired) tuples.
@@ -548,7 +548,7 @@ interface sovereign-messenger {
 // biometric processing; see src/genomic/mod.rs and the crate README.
 //
 // Nano-tokenizes genomic alleles into 2–4 bit ZK commitments, minted as
-// expiry-bound tuples on Wyqcc L1 for sovereign biometric IDs.
+// expiry-bound tuples in the ledger for sovereign biometric IDs.
 //
 // WASM API:
 //
@@ -747,7 +747,7 @@ interface chronosync {
 // GenomicToken JSON:
 // {
 //   "commitment":  string,   // hex-encoded Pedersen commitment
-//   "tuple_id":    string,   // 16-char hex tuple ID on Wyqcc L1
+//   "tuple_id":    string,   // 16-char hex tuple ID in the ledger
 //   "dp_epsilon":  f64
 // }
 //

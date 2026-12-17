@@ -153,7 +153,7 @@ pub struct PrivacyTuple {
     pub proof:     PrivacyProof,
     /// Expiry timestamp (Unix ms) with Laplace noise applied
     pub expiry_ms: u64,
-    /// Wyqcc L1 anchor hash (hex)
+    /// Ledger anchor hash (hex)
     pub anchor:    Option<String>,
 }
 
@@ -194,7 +194,7 @@ pub struct GenomicToken {
     pub commitment:  String,
     /// ZK proof of trait (Bulletproofs+)
     pub trait_proof: PrivacyProof,
-    /// Expiry-bound tuple ID on Wyqcc L1
+    /// Expiry-bound tuple ID in the ledger
     pub tuple_id:    String,
     /// DP noise parameter applied (ε)
     pub dp_epsilon:  f64,

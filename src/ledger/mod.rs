@@ -1,7 +1,7 @@
 //! TupleChain — a local map, not a ledger or a chain
 //!
 //! [`TupleChain`] is an in-process `BTreeMap<String, PrivacyTuple>` with SHA-256-derived
-//! tuple IDs. "Anchoring to Wyqcc L1" is inserting into a second local map — there is no
+//! tuple IDs. "Anchoring" is inserting into a second local map — there is no
 //! blockchain, consensus, or external anchor here. Five-tuple storage (subject, predicate,
 //! object, proof, expiry) and SHA-256 ID derivation are real; "chain" and "ledger" describe
 //! the vocabulary, not a distributed or append-only guarantee. See the crate README's "What
@@ -19,7 +19,7 @@ use alloc::{collections::BTreeMap, string::{String, ToString}, vec::Vec};
 /// The TupleChain semantic ledger.
 ///
 /// Stores five-tuples as a DAG with automatic expiry pruning,
-/// SPARQL-inspired semantic queries, and Wyqcc L1 anchoring.
+/// SPARQL-inspired semantic queries, and anchoring.
 #[derive(Debug, Default)]
 pub struct TupleChain {
     tuples:      BTreeMap<String, PrivacyTuple>,
@@ -84,7 +84,7 @@ impl TupleChain {
         count
     }
 
-    /// Anchor all un-anchored tuples to Wyqcc L1.
+    /// Anchor all un-anchored tuples.
     ///
     /// Returns a Merkle root of all anchor hashes.
     pub fn anchor_all(&mut self) -> String {

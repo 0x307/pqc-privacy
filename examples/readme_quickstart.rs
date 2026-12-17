@@ -23,8 +23,8 @@ fn main() {
 
     // 4. Sanctuary Vault (real AES-GCM-256 + real Reed-Solomon erasure coding).
     let mut vault = SanctuaryVault::with_threshold(2, 3);
-    vault.store("file-1", "did:wyqcc:alice", b"secret data", &chaos_seed, 9_999_999_999).unwrap();
-    let data = vault.access("file-1", "did:wyqcc:alice", &chaos_seed, 0).unwrap();
+    vault.store("file-1", "did:example:alice", b"secret data", &chaos_seed, 9_999_999_999).unwrap();
+    let data = vault.access("file-1", "did:example:alice", &chaos_seed, 0).unwrap();
     assert_eq!(data, b"secret data");
 
     println!("quickstart OK");

@@ -242,7 +242,7 @@ mod tests {
     fn test_register_allocate_read() {
         let mut enclave = WavenEnclave::new();
         let seed = [0u8; 32];
-        let key = enclave.register_tenant("did:wyqcc:tenant1").unwrap();
+        let key = enclave.register_tenant("did:example:tenant1").unwrap();
         enclave.allocate_page(0, key, PagePerm::ReadWrite, &seed).unwrap();
         let data = enclave.read_page(0, key).unwrap();
         assert!(!data.is_empty());
@@ -252,8 +252,8 @@ mod tests {
     fn test_access_denied() {
         let mut enclave = WavenEnclave::new();
         let seed = [0u8; 32];
-        let key1 = enclave.register_tenant("did:wyqcc:t1").unwrap();
-        let key2 = enclave.register_tenant("did:wyqcc:t2").unwrap();
+        let key1 = enclave.register_tenant("did:example:t1").unwrap();
+        let key2 = enclave.register_tenant("did:example:t2").unwrap();
         enclave.allocate_page(0, key1, PagePerm::ReadWrite, &seed).unwrap();
         assert!(enclave.read_page(0, key2).is_err());
     }
@@ -262,7 +262,7 @@ mod tests {
     fn test_seal_on_exit() {
         let mut enclave = WavenEnclave::new();
         let seed = [0u8; 32];
-        let key = enclave.register_tenant("did:wyqcc:t1").unwrap();
+        let key = enclave.register_tenant("did:example:t1").unwrap();
         enclave.allocate_page(0, key, PagePerm::ReadWrite, &seed).unwrap();
         enclave.seal_on_exit(&seed);
         // After sealing, data should be different

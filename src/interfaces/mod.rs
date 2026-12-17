@@ -290,7 +290,7 @@ mod tests {
             wasm_hash:    "deadbeef".into(),
             input:        b"input".to_vec(),
             privacy_tags: vec!["fhe-enabled".into()],
-            tenant_did:   "did:wyqcc:tenant1".into(),
+            tenant_did:   "did:example:tenant1".into(),
         };
         let result = uvi.execute(&circuit, &seed).unwrap();
         assert_eq!(result.circuit_id, "c1");
