@@ -1,5 +1,7 @@
 # pqc-privacy
 
+Part of the [Hx4 Open-Source Primitives](https://0x307.com/crates), memory-safe Rust and WebAssembly cryptography built by 0x307.
+
 > **Tier:** Lab · **MSRV:** 1.87 · **License:** MIT OR Apache-2.0 · Not independently audited, see [the crate family](#the-0x307-crate-family)
 
 A Rust library bundling post-quantum cryptography, applied differential privacy, and a
