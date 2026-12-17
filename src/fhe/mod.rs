@@ -96,7 +96,7 @@ pub struct FheKeyPair {
 
 // ── FheEngine ─────────────────────────────────────────────────────────────────
 
-/// The PQVM FHE engine — shared across all Wyqcc products.
+/// The PQVM FHE engine.
 ///
 /// Implements CKKS-style homomorphic operations using polynomial arithmetic
 /// over the negacyclic ring `Z_q[X]/(X^N + 1)`.

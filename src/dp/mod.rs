@@ -241,7 +241,7 @@ impl DpEngine {
 
     /// Flush buffer to TupleChain (simulated).
     fn flush_buffer(&mut self) {
-        // In production: anchor buffer summary to Wyqcc L1
+        // In production: anchor buffer summary to a ledger
         self.buffer.clear();
     }
 }

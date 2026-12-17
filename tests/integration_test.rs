@@ -152,10 +152,10 @@ mod tests {
         let seed = [0xabu8; 32];
         let plaintext = b"sovereign data payload";
 
-        vault.store("file-1", "did:wyqcc:alice", plaintext, &seed, 9_999_999_999)
+        vault.store("file-1", "did:example:alice", plaintext, &seed, 9_999_999_999)
             .expect("vault store failed");
 
-        let recovered = vault.access("file-1", "did:wyqcc:alice", &seed, 0)
+        let recovered = vault.access("file-1", "did:example:alice", &seed, 0)
             .expect("vault access failed");
 
         assert_eq!(recovered, plaintext);
@@ -167,10 +167,10 @@ mod tests {
 
         let mut vault = SanctuaryVault::with_threshold(2, 3);
         let seed = [0u8; 32];
-        vault.store("file-2", "did:wyqcc:alice", b"secret", &seed, 9_999_999_999)
+        vault.store("file-2", "did:example:alice", b"secret", &seed, 9_999_999_999)
             .expect("vault store failed");
 
-        let result = vault.access("file-2", "did:wyqcc:bob", &seed, 0);
+        let result = vault.access("file-2", "did:example:bob", &seed, 0);
         assert!(result.is_err(), "wrong owner should be denied");
     }
 

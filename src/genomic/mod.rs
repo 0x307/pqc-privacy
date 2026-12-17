@@ -165,7 +165,7 @@ pub fn nano_tokenize_with_id(
         // ZK proof of allele knowledge using snark::prove
         let trait_proof = prove_allele_trait(bits, &blinding_factor, chaos_seed)?;
 
-        // Tuple ID on Wyqcc L1
+        // Tuple ID in the ledger
         let tuple_id = hex::encode(&commitment[..8]);
 
         tokens.push(GenomicToken {

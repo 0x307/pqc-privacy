@@ -9,6 +9,12 @@ document for what counts as breaking inside `0.x`.
 
 ## [Unreleased]
 
+## [0.1.8] - 2026-12-17
+
+### Changed
+
+- Docs, README, examples and tests no longer name a specific chain; example DIDs use `did:example:`. No API, wire or behaviour change: the `wyqcc_did` field and the `wyqcc-l1-anchor` hash label are unchanged.
+
 ## [0.1.7] - 2026-12-11
 
 ### Changed

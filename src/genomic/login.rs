@@ -205,19 +205,19 @@ mod tests {
         let mut engine = QtaidLoginEngine::new();
         let seed = [0u8; 32];
         let seq = "ACGTACGT";
-        engine.register("did:wyqcc:alice", seq, 1e-6, &seed, 9_999_999_999).unwrap();
+        engine.register("did:example:alice", seq, 1e-6, &seed, 9_999_999_999).unwrap();
         // Same sequence should match
-        let session = engine.authenticate("did:wyqcc:alice", seq, &seed, 0, 3_600_000).unwrap();
-        assert_eq!(session.wyqcc_did, "did:wyqcc:alice");
+        let session = engine.authenticate("did:example:alice", seq, &seed, 0, 3_600_000).unwrap();
+        assert_eq!(session.wyqcc_did, "did:example:alice");
     }
 
     #[test]
     fn test_revoke() {
         let mut engine = QtaidLoginEngine::new();
         let seed = [0u8; 32];
-        engine.register("did:wyqcc:bob", "ACGT", 1e-6, &seed, 0).unwrap();
-        engine.revoke("did:wyqcc:bob").unwrap();
-        assert!(engine.authenticate("did:wyqcc:bob", "ACGT", &seed, 0, 0).is_err());
+        engine.register("did:example:bob", "ACGT", 1e-6, &seed, 0).unwrap();
+        engine.revoke("did:example:bob").unwrap();
+        assert!(engine.authenticate("did:example:bob", "ACGT", &seed, 0, 0).is_err());
     }
 
     #[test]
@@ -226,10 +226,10 @@ mod tests {
         let seed = [0u8; 32];
         // Register 100 A's
         let registered = "A".repeat(100);
-        engine.register("did:wyqcc:carol", &registered, 1e-6, &seed, 0).unwrap();
+        engine.register("did:example:carol", &registered, 1e-6, &seed, 0).unwrap();
         // Authenticate with all T's — should fail (0% match)
         let challenge = "T".repeat(100);
-        let result = engine.authenticate("did:wyqcc:carol", &challenge, &seed, 0, 0);
+        let result = engine.authenticate("did:example:carol", &challenge, &seed, 0, 0);
         assert!(result.is_err());
     }
 
@@ -239,9 +239,9 @@ mod tests {
         let seed = [1u8; 32];
         // 100 SNPs
         let seq: String = "ACGT".repeat(25); // 100 chars
-        engine.register("did:wyqcc:dave", &seq, 1e-6, &seed, 0).unwrap();
+        engine.register("did:example:dave", &seq, 1e-6, &seed, 0).unwrap();
         // Same sequence → 100% match
-        let result = engine.authenticate("did:wyqcc:dave", &seq, &seed, 0, 0);
+        let result = engine.authenticate("did:example:dave", &seq, &seed, 0, 0);
         assert!(result.is_ok());
     }
 }
