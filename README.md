@@ -1,5 +1,7 @@
 # pqc-privacy
 
+Part of the [Hx4 Open-Source Primitives](https://0x307.com/crates), memory-safe Rust and WebAssembly cryptography built by 0x307.
+
 > **Tier:** Lab · **MSRV:** 1.87 · **License:** MIT OR Apache-2.0 · Not independently audited, see [the crate family](#the-0x307-crate-family)
 
 A Rust library bundling post-quantum cryptography, applied differential privacy, and a
@@ -108,7 +110,7 @@ field it doesn't operate in):
   `zk::entanglement`'s CHSH score follows the same pattern, and its own source comments admit the
   phase angle is chosen specifically to land the score above 2.8 by construction.
 - **`ledger`** (TupleChain) — a real in-process `BTreeMap` with SHA-256-derived tuple IDs.
-  "Anchoring to Wyqcc L1" is inserting into a second local map — there is no blockchain,
+  "Anchoring" is inserting into a second local map — there is no blockchain,
   consensus, or external chain here.
 - **`mesh`** (DW3B, all node types) — confirmed by grep across the whole crate: there is no
   `TcpStream`, `UdpSocket`, HTTP client, or any other networking code anywhere in this repo.
@@ -306,8 +308,8 @@ let mut initiator = QfkhRatchet::complete(&dk, &ct, &chaos_seed, 0).unwrap();
 
 // 4. Sanctuary Vault — real AES-GCM-256 + real Reed-Solomon erasure coding.
 let mut vault = SanctuaryVault::with_threshold(2, 3);
-vault.store("file-1", "did:wyqcc:alice", b"secret data", &chaos_seed, 9_999_999_999).unwrap();
-let data = vault.access("file-1", "did:wyqcc:alice", &chaos_seed, 0).unwrap();
+vault.store("file-1", "did:example:alice", b"secret data", &chaos_seed, 9_999_999_999).unwrap();
+let data = vault.access("file-1", "did:example:alice", &chaos_seed, 0).unwrap();
 assert_eq!(data, b"secret data");
 ```
 
@@ -368,7 +370,7 @@ const { hop_count } = JSON.parse(qfkh_complete(dk_bytes_hex, ciphertext_hex, cha
 // fresh in-memory vault per call — there is no `vault_access`-only path that reads back a
 // previously stored file across separate calls; each binding is a self-contained operation.
 const manifestJson = vault_store(
-  'file-1', 'did:wyqcc:alice',
+  'file-1', 'did:example:alice',
   new TextEncoder().encode('secret'),
   chaosSeed, 9999999999n, 0, 0,
 );

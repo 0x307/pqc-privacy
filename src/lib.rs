@@ -114,7 +114,7 @@ pub mod ledger;
 
 // ── FHE Engine (PQVM FHE layer) ───────────────────────────────────────────────
 /// CKKS-style FHE engine — polynomial ring arithmetic, keygen, encrypt, decrypt,
-/// homomorphic add/mult/negate/bootstrap. Shared across all Wyqcc products.
+/// homomorphic add/mult/negate/bootstrap.
 pub mod fhe;
 
 // ── QFKH ──────────────────────────────────────────────────────────────────────

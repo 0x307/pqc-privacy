@@ -1,6 +1,6 @@
 //! Five-tuple structure for TupleChain semantic ledger.
 //!
-//! ML-DSA-65 signatures anchor tuples to Wyqcc L1.
+//! ML-DSA-65 signatures anchor tuples.
 
 use crate::error::PrivacyError;
 use crate::types::{PrivacyProof, PrivacyTuple, ProofScheme};
@@ -62,7 +62,7 @@ pub fn build_tuple(
     })
 }
 
-/// Anchor a tuple to Wyqcc L1 with a real ML-DSA-65 signature.
+/// Anchor a tuple with a real ML-DSA-65 signature.
 ///
 /// The anchor is a hex-encoded ML-DSA-65 signature over the tuple commitment.
 /// The signing key is derived deterministically from the tuple content via SHA-256.

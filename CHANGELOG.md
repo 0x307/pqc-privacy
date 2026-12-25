@@ -9,6 +9,19 @@ document for what counts as breaking inside `0.x`.
 
 ## [Unreleased]
 
+## [0.1.9] - 2026-12-24
+
+### Changed
+
+- Requires `pqc-kem` 0.4.3 and `pqc-sig` 0.6.2, the published floors Axion Slate already pins.
+- Vendors `reed-solomon-erasure` 6.0.0 with `lru` raised from 0.7.8 to 0.18.2, clearing RUSTSEC-2026-0002 and RUSTSEC-2026-0253. The encoder API is unchanged.
+
+## [0.1.8] - 2026-12-17
+
+### Changed
+
+- Docs, README, examples and tests no longer name a specific chain; example DIDs use `did:example:`. No API, wire or behaviour change: the `wyqcc_did` field and the `wyqcc-l1-anchor` hash label are unchanged.
+
 ## [0.1.7] - 2026-12-11
 
 ### Changed

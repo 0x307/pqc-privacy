@@ -1,6 +1,6 @@
 [package]
 name        = "pqc-privacy"
-version     = "0.1.7"
+version     = "0.1.9"
 edition     = "2021"
 rust-version = "1.87"
 authors     = ["Kenneth Harper"]
@@ -28,11 +28,11 @@ crate-type = ["cdylib", "rlib"]
 # Post-quantum KEM — ML-KEM-768/1024, FIPS 203
 # 0.4 keeps secret key bytes behind accessors and makes X25519 hybrid opt-in. This crate
 # uses ML-KEM only.
-pqc-kem = { version = "0.4.0", default-features = false }
+pqc-kem = { version = "0.4.3", default-features = false }
 
 # Post-quantum signatures — ML-DSA-65, FIPS 204. pqc-sig gates each algorithm behind
 # a feature; this crate uses ML-DSA-65 only, so it enables `ml-dsa` and nothing else.
-pqc-sig = { version = "0.6", default-features = false, features = ["ml-dsa"] }
+pqc-sig = { version = "0.6.2", default-features = false, features = ["ml-dsa"] }
 
 # KDF — HKDF-SHA256 for QFKH ratchet derivation
 hkdf = { version = "0.12", default-features = false }
@@ -133,3 +133,8 @@ enclave = []
 
 [dev-dependencies]
 rand = "0.8"
+
+# reed-solomon-erasure 6.0.0 still pins lru 0.7.8 (RUSTSEC-2026-0002 / RUSTSEC-2026-0253).
+# The vendored copy keeps the same encoder API and moves that cache to lru 0.18.2.
+[patch.crates-io]
+reed-solomon-erasure = { path = "vendor/reed-solomon-erasure" }

@@ -28,7 +28,7 @@ pub struct VaultFile {
     pub owner_did:  String,
     /// AES-GCM-256 encrypted, Reed-Solomon sharded (not FHE)
     pub shards:     Vec<Vec<u8>>,
-    /// Shard tuple IDs on Wyqcc L1
+    /// Shard tuple IDs in the ledger
     pub tuple_ids:  Vec<String>,
     /// Expiry timestamp (ms)
     pub expiry_ms:  u64,
@@ -61,7 +61,7 @@ impl SanctuaryVault {
     /// 1. AES-GCM-256 encrypt with HKDF-derived key
     /// 2. Shard into n pieces (k data + (n-k) parity via Reed-Solomon)
     /// 3. Embed each shard as a five-tuple
-    /// 4. Anchor to Wyqcc L1
+    /// 4. Anchor in the ledger
     pub fn store(
         &mut self,
         file_id: impl Into<String>,
@@ -291,8 +291,8 @@ mod tests {
     fn test_store_access() {
         let mut vault = SanctuaryVault::with_threshold(2, 3);
         let seed = [0u8; 32];
-        vault.store("file1", "did:wyqcc:alice", b"secret data", &seed, 9_999_999_999).unwrap();
-        let data = vault.access("file1", "did:wyqcc:alice", &seed, 0).unwrap();
+        vault.store("file1", "did:example:alice", b"secret data", &seed, 9_999_999_999).unwrap();
+        let data = vault.access("file1", "did:example:alice", &seed, 0).unwrap();
         assert_eq!(data, b"secret data");
     }
 
@@ -300,8 +300,8 @@ mod tests {
     fn test_wrong_owner() {
         let mut vault = SanctuaryVault::with_threshold(2, 3);
         let seed = [0u8; 32];
-        vault.store("file2", "did:wyqcc:alice", b"data", &seed, 9_999_999_999).unwrap();
-        assert!(vault.access("file2", "did:wyqcc:bob", &seed, 0).is_err());
+        vault.store("file2", "did:example:alice", b"data", &seed, 9_999_999_999).unwrap();
+        assert!(vault.access("file2", "did:example:bob", &seed, 0).is_err());
     }
 
     #[test]
@@ -309,8 +309,8 @@ mod tests {
         let mut vault = SanctuaryVault::with_threshold(3, 5);
         let seed = [0xabu8; 32];
         let plaintext = b"This is a longer test payload for Reed-Solomon sharding verification.";
-        vault.store("file3", "did:wyqcc:carol", plaintext, &seed, 9_999_999_999).unwrap();
-        let data = vault.access("file3", "did:wyqcc:carol", &seed, 0).unwrap();
+        vault.store("file3", "did:example:carol", plaintext, &seed, 9_999_999_999).unwrap();
+        let data = vault.access("file3", "did:example:carol", &seed, 0).unwrap();
         assert_eq!(data, plaintext);
     }
 }
