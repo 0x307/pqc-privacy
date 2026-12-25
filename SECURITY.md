@@ -48,7 +48,8 @@ is resolved in 0.1.6. It arrived through `reed-solomon-erasure`'s `std` feature,
 `alloc`, so 0.1.6 uses the crate with `default-features = false` (it then uses a `spin`
 mutex), which drops `parking_lot` and `instant` from every feature set. The `wasm` feature's
 own `instant/wasm-bindgen` shim, which existed only to make that `parking_lot` work on
-wasm, was removed with it.
+wasm, was removed with it. From 0.1.9 the `reed-solomon-erasure` dependency is gone; the
+erasure layer is the in-crate code in `src/erasure/rs.rs`.
 
 **RUSTSEC-2026-0620** (`curve25519-dalek` AVX-512 backend) no longer applies: from 0.1.6-rc.1
 this crate requires `pqc-kem` 0.3.3-rc.1, which is on `x25519-dalek` 3 and `curve25519-dalek`

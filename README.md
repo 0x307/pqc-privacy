@@ -43,7 +43,7 @@ is hidden — see the next section for exactly which is which, module by module.
   negotiates. Earlier revisions called this Zstandard; it never was, and zstd is not a
   candidate — it requires `std`, which would cost the `no_std`/WASM build.
 - **`vault`** (Sanctuary Vault) — real AES-GCM-256 encryption (HKDF-derived key) and real
-  k-of-n Reed-Solomon erasure sharding via the `reed-solomon-erasure` crate. Its
+  k-of-n Reed-Solomon erasure sharding via the in-crate Reed-Solomon code. Its
   `homomorphic_search` is **not** homomorphic: it's a literal byte-pattern scan over ciphertext
   bytes, which cannot work against semantically-secure AES-GCM output and shouldn't be relied
   on.
@@ -160,7 +160,7 @@ field it doesn't operate in):
 | **ML-DSA-65** | FIPS 204 | `serial` (Icosuple signatures), `interfaces` (capability attestation), `zk` proof-bundle signing |
 | **AES-GCM-256** | NIST SP 800-38D | `vault`, `keyhop` (experimental), `mesh::mixnet`, `messenger`, `viewer`, `enclave` (non-default) |
 | **HKDF-SHA256** | RFC 5869 | Key derivation throughout |
-| **Reed-Solomon erasure coding** | — | `vault` k-of-n sharding (default 10-of-15) and `erasure` `split`/`join`, via the `reed-solomon-erasure` crate |
+| **Reed-Solomon erasure coding** | — | `vault` k-of-n sharding (default 10-of-15) and `erasure` `split`/`join`, via the in-crate Reed-Solomon code |
 | **SHA-256 / SHA3-256** | FIPS 180-4 / FIPS 202 | Commitments, Merkle trees, tuple/shard IDs |
 | **Differential privacy (Laplace, Gaussian, Rényi bound)** | Standard DP mechanism formulas | `dp` |
 

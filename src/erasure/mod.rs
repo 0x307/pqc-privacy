@@ -38,9 +38,11 @@
 //! assert_eq!(join(&slots, 3, 5).unwrap(), data);
 //! ```
 
+pub(crate) mod rs;
+
 use alloc::{vec, vec::Vec};
 use core::fmt;
-use reed_solomon_erasure::galois_8::ReedSolomon;
+use rs::ReedSolomon;
 
 /// The largest `n` this layer supports: the field is GF(2^8), so at most 256 shards.
 pub const MAX_SHARDS: usize = 256;
