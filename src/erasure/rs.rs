@@ -341,8 +341,8 @@ impl ReedSolomon {
             let mut rebuilt: Vec<(usize, Vec<u8>)> = Vec::with_capacity(missing_parity.len());
             for &i in &missing_parity {
                 let mut out = vec![0u8; len];
-                for j in 0..self.data {
-                    if let Some(src) = shards[j].as_deref() {
+                for (j, shard) in shards.iter().take(self.data).enumerate() {
+                    if let Some(src) = shard.as_deref() {
                         mul_add(&mut out, src, self.matrix.row(i)[j]);
                     }
                 }
