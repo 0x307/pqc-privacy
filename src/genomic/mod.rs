@@ -2,7 +2,7 @@
 //!
 //! **Non-default module** (`genomic` feature). "Alleles" are single ASCII characters
 //! (`A`/`C`/`G`/`T`) mapped to 2-bit codes and SHA-256/HKDF-hashed into commitments;
-//! [`login`](crate::genomic::login)'s "biometric" authentication is byte-equality comparison between two
+//! [`crate::genomic::login`]'s "biometric" authentication is byte-equality comparison between two
 //! caller-supplied strings above a 98% match threshold. There is no real genomic-sequence
 //! or biometric-signal processing anywhere in this module — no sequencing data, no
 //! similarity-tolerant matching over real SNP arrays. Gated off by default because

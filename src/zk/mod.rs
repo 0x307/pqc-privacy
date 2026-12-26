@@ -1,12 +1,12 @@
 //! ZK module — hash-based proof constructions, **not** soundness-checked SNARK/STARK
 //!
-//! - [`stark`](crate::zk::stark)        — Merkle tree + Horner-method evaluation, not a real zk-STARK
-//! - [`snark`](crate::zk::snark)        — hash commit/challenge/response, not a real zk-SNARK (`verify()`
+//! - [`crate::zk::stark`]        — Merkle tree + Horner-method evaluation, not a real zk-STARK
+//! - [`crate::zk::snark`]        — hash commit/challenge/response, not a real zk-SNARK (`verify()`
 //!   doesn't check witness binding)
-//! - [`hybrid`](crate::zk::hybrid)       — selects between the two above
-//! - [`entanglement`](crate::zk::entanglement) — hash-chain aggregation with a simulated, self-satisfying "CHSH" score
+//! - [`crate::zk::hybrid`]       — selects between the two above
+//! - [`crate::zk::entanglement`] — hash-chain aggregation with a simulated, self-satisfying "CHSH" score
 //!
-//! Real ML-DSA-65 (FIPS 204) signing appears inside [`snark::aggregate`](crate::zk::snark::aggregate) and
+//! Real ML-DSA-65 (FIPS 204) signing appears inside [`crate::zk::snark::aggregate`] and
 //! [`entanglement::aggregate_recursive`](crate::zk::entanglement::EntanglementEngine::aggregate_recursive) — see each module's doc comment and the crate
 //! README's "What runs today vs. what is designed" for the full accounting.
 
