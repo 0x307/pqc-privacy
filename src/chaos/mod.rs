@@ -1,8 +1,8 @@
 //! Chaos module
 //!
-//! - [`chua`](crate::chaos::chua)   — Chua Attractor for Adaptive Privacy Perturbation
-//! - [`rossler`](crate::chaos::rossler) — Rössler Attractor Backup for Chaos Routing
-//! - [`oracle`](crate::chaos::oracle)  — Chaos Randomness Oracle for Privacy Amplification
+//! - [`crate::chaos::chua`]   — Chua Attractor for Adaptive Privacy Perturbation
+//! - [`crate::chaos::rossler`] — Rössler Attractor Backup for Chaos Routing
+//! - [`crate::chaos::oracle`]  — Chaos Randomness Oracle for Privacy Amplification
 
 pub mod chua;
 pub mod oracle;

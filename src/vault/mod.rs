@@ -2,7 +2,7 @@
 //!
 //! [`SanctuaryVault::store`]/[`access`](SanctuaryVault::access) use real AES-GCM-256
 //! encryption (HKDF-derived key) and real k-of-n Reed-Solomon erasure coding via the
-//! `reed-solomon-erasure` crate — not FHE. There is no "never-decrypts" guarantee: `access()`
+//! in-crate Reed-Solomon code (`erasure::rs`) — not FHE. There is no "never-decrypts" guarantee: `access()`
 //! calls ordinary AES-GCM decrypt and returns plaintext, the same as any AEAD-encrypted
 //! store. [`SanctuaryVault::homomorphic_search`] is not homomorphic either — see its own doc
 //! comment. See the crate README's "What runs today vs. what is designed."
@@ -12,7 +12,7 @@ use crate::keyhop::{aes_gcm_encrypt, aes_gcm_decrypt, hkdf_derive};
 use crate::types::{PrivacyProof, ProofScheme};
 use sha2::{Digest, Sha256};
 use serde::{Deserialize, Serialize};
-use reed_solomon_erasure::galois_8::ReedSolomon;
+use crate::erasure::rs::ReedSolomon;
 
 extern crate alloc;
 use alloc::{format, collections::BTreeMap, string::{String, ToString}, vec, vec::Vec};

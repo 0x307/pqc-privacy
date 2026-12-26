@@ -1,6 +1,6 @@
 [package]
 name        = "pqc-privacy"
-version     = "0.1.8"
+version     = "0.1.9"
 edition     = "2021"
 rust-version = "1.87"
 authors     = ["Kenneth Harper"]
@@ -79,9 +79,6 @@ subtle = { version = "2", default-features = false }
 # no_std/WASM build, and the payloads here (proof bundles, chaos states, ≤8 KiB frames)
 # are small and high-entropy enough that zstd would not pay for itself.
 miniz_oxide = { version = "0.9", default-features = false, features = ["with-alloc"] }
-
-# Reed-Solomon erasure coding for k-of-n vault sharding
-reed-solomon-erasure = { version = "6", default-features = false }
 
 # Optional: WASM bindings
 wasm-bindgen = { version = "0.2", optional = true }

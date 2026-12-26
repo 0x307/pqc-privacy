@@ -9,7 +9,7 @@
 //!
 //! **Lossless byte compression.**
 //! [`FractalCompressor::compress_bytes`]/[`decompress_bytes`](FractalCompressor::decompress_bytes)
-//! are ordinary DEFLATE (RFC 1951) via `miniz_oxide`, returning a [`CompressedBlob`](crate::compression::CompressedBlob).
+//! are ordinary DEFLATE (RFC 1951) via `miniz_oxide`, returning a [`crate::compression::CompressedBlob`].
 //! They are not fractal and do not pretend to be: fractal compression is inherently lossy
 //! and only pays off on self-similar signals, which arbitrary bytes are not. What callers
 //! need here is an exact round-trip, so this path is lossless.

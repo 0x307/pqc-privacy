@@ -9,6 +9,16 @@ document for what counts as breaking inside `0.x`.
 
 ## [Unreleased]
 
+## [0.1.9] - 2026-12-21
+
+### Security
+
+- Removed the `reed-solomon-erasure` dependency. Its newest release (6.0.0) requires `lru 0.7.8`, which carries RUSTSEC-2026-0002 and RUSTSEC-2026-0253 into every lockfile above this crate. The erasure layer is now an in-crate GF(2^8) Reed-Solomon code with no dependencies and no `unsafe`.
+
+### Changed
+
+- No API or wire change. The encoding matrix is the same Backblaze construction, so shards written by earlier versions still rebuild. Parity is checked byte for byte against vectors generated from `reed-solomon-erasure` 6.0.0, and every loss pattern up to the parity count is tested.
+
 ## [0.1.8] - 2026-12-17
 
 ### Changed
