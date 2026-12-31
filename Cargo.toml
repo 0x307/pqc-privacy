@@ -1,6 +1,6 @@
 [package]
 name        = "pqc-privacy"
-version     = "0.1.9"
+version     = "0.1.10"
 edition     = "2021"
 rust-version = "1.87"
 authors     = ["Kenneth Harper"]
@@ -39,7 +39,8 @@ hkdf = { version = "0.12", default-features = false }
 sha2 = { version = "0.10", default-features = false }
 sha3 = { version = "0.10", default-features = false }
 
-# Symmetric encryption — AES-GCM for FHE-layer wrapping, ChaCha for QFKH
+# Symmetric encryption — AES-GCM for FHE-layer wrapping, AES-256 for NIST SP 800-38G FF1, ChaCha for QFKH
+aes              = { version = "0.8", default-features = false }
 aes-gcm          = { version = "0.10", default-features = false, features = ["aes", "alloc"] }
 chacha20poly1305 = { version = "0.10", default-features = false }
 

@@ -9,6 +9,14 @@ document for what counts as breaking inside `0.x`.
 
 ## [Unreleased]
 
+## [0.1.10] - 2026-12-31
+
+### Added
+
+- `fpe::Ff1Aes256`: NIST SP 800-38G FF1 format-preserving encryption with AES-256, for radix 2 to 36, checked against NIST sample 7. The `_rev1` methods also enforce the 1,000,000 minimum domain size from the Revision 1 draft.
+- `fpe::encrypt_digits`, `encrypt_formatted` and their inverses: a SHA3-512 Feistel cipher over decimal digits. This is not NIST FF1. Inputs shorter than two digits are returned unchanged.
+- `fpe::derive_domain_tweak` and `fpe::deterministic_token_hex`.
+
 ## [0.1.9] - 2026-12-21
 
 ### Security

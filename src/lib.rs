@@ -150,6 +150,9 @@ pub mod viewer;
 /// Differential Privacy Engine with Rényi bounds.
 pub mod dp;
 
+// ── Format-Preserving Encryption ─────────────────────────────────────────────
+pub mod fpe;
+
 // ── Compression ───────────────────────────────────────────────────────────────
 /// Real IFS affine math for 5D points, and lossless DEFLATE compression for byte data —
 /// two separate paths, see the module doc comment.
