@@ -27,6 +27,12 @@ use zeroize::{Zeroize, ZeroizeOnDrop, Zeroizing};
 
 use crate::error::PrivacyError;
 
+/// Exact NIST SP 800-38G (Rev. 1 aligned, zero floating-point) `FF1-AES256` cipher.
+pub mod ff1;
+pub use ff1::{
+    Ff1Aes256, FF1_MAX_RADIX, FF1_MIN_DOMAIN_SIZE, FF1_MIN_RADIX, FF1_REV1_MIN_DOMAIN_SIZE,
+};
+
 /// Number of balanced Feistel rounds (matches NIST SP 800-38G FF1 round count).
 pub const FPE_FEISTEL_ROUNDS: u8 = 10;
 

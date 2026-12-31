@@ -593,8 +593,9 @@ dependencies = [
 
 [[package]]
 name = "pqc-privacy"
-version = "0.1.9"
+version = "0.1.10"
 dependencies = [
+ "aes",
  "aes-gcm",
  "base64ct",
  "blake3",
